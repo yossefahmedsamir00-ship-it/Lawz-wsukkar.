@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "supabase/**", "docs/**", "README.md"],
+    "rewrites": [{"source": "/admin", "destination": "/index.html"}]
+  }
+}
