@@ -68,7 +68,7 @@ async function cloudPush(){
   await cloudSyncTable('products',products,p=>({name:p.name,category:p.cat,description:'',price:+p.price,stock:+p.stock,threshold:+p.threshold||3,emoji:p.emoji||'✨',image_url:p.image||null,active:true}));
   await cloudSyncTable('payment_methods',payments,p=>({name:p.name,details:p.details||'',enabled:!!p.enabled}));
   await cloudSyncOrders();
-  await cloudSyncTable('messages',messages.filter(m=>isCloudId(m.id)),m=>({customer_name:m.name||'عميل',phone:m.phone||'',body:m.body||'',status:m.status==='جديدة'?'new':m.status||'new',reply:m.reply||null}));
+  await cloudSyncTable('messages',messages.filter(m=>isCloudId(m.id)),m=>({customer_name:m.name||'عميل',phone:m.phone||'',body:m.body||'',status:(m.status==='تم الرد'||m.status==='replied')?'replied':'new',reply:m.reply||null,replied_at:m.repliedAt||null}));
   localStorage.setItem('loza_products',JSON.stringify(products));localStorage.setItem('loza_orders',JSON.stringify(orders));localStorage.setItem('loza_messages',JSON.stringify(messages));localStorage.setItem('loza_payments',JSON.stringify(payments));
   draw();cloudStatus('متصل — آخر حفظ ناجح '+new Date().toLocaleTimeString('ar-EG'));
  }finally{cloudBusy=false}
