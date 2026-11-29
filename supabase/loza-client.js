@@ -30,8 +30,10 @@
  }
  async function request(table,method='GET',body=null,query=''){
   const c=config();if(!c.url||!c.key)throw Error('Supabase غير متصل');
-  const s=session(),token=s?.access_token||c.key;
-  const headers={apikey:c.key,Authorization:'Bearer '+token,'Content-Type':'application/json'};
+  const s=session();
+  const headers={apikey:c.key,'Content-Type':'application/json'};
+  if(s?.access_token)headers.Authorization='Bearer '+s.access_token;
+  else if(c.key.startsWith('eyJ'))headers.Authorization='Bearer '+c.key;
   if(method==='POST'||method==='PATCH')headers.Prefer='return=representation,resolution=merge-duplicates';
   const res=await fetch(c.url+'/rest/v1/'+table+(query?'?'+query:''),{method,headers,body:body===null?undefined:JSON.stringify(body)});
   const raw=await res.text();if(!res.ok)throw Error('Supabase '+res.status+': '+raw.slice(0,350));
