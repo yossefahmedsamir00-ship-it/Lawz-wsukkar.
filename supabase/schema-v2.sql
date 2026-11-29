@@ -1,48 +1,122 @@
--- Loza & Sokkar schema draft for Supabase. Review and deploy only after owner approval.
+-- Loza & Sokkar / Supabase setup v3
+-- Run in Supabase SQL Editor for this project. Replace OWNER_EMAIL_HERE before running.
 create extension if not exists pgcrypto;
+
 create table if not exists public.products (
- id uuid primary key default gen_random_uuid(), name text not null, category text not null,
- description text default '', price numeric(10,2) not null check(price>=0), stock integer not null default 0 check(stock>=0),
- image_url text, active boolean not null default true, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+ id uuid primary key default gen_random_uuid(),
+ name text not null, category text not null, description text default '',
+ price numeric(10,2) not null check(price>=0), stock integer not null default 0 check(stock>=0),
+ threshold integer not null default 3 check(threshold>=0), emoji text default '✨',
+ image_url text, active boolean not null default true,
+ created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+alter table public.products add column if not exists threshold integer not null default 3;
+alter table public.products add column if not exists emoji text default '✨';
+alter table public.products add column if not exists description text default '';
+
 create table if not exists public.orders (
  id uuid primary key default gen_random_uuid(), customer_name text not null, phone text not null,
- city text not null, address text not null, notes text, payment_method text, status text not null default 'new',
- total numeric(10,2) not null check(total>=0), items jsonb not null default '[]'::jsonb,
- created_at timestamptz not null default now());
+ city text not null, address text not null, notes text, payment_method text,
+ status text not null default 'new', total numeric(10,2) not null check(total>=0),
+ items jsonb not null default '[]'::jsonb, created_at timestamptz not null default now()
+);
 create table if not exists public.messages (
  id uuid primary key default gen_random_uuid(), customer_name text, phone text, email text,
  body text not null, reply text, status text not null default 'new',
- order_id uuid references public.orders(id) on delete set null, created_at timestamptz not null default now(), replied_at timestamptz);
+ order_id uuid references public.orders(id) on delete set null,
+ created_at timestamptz not null default now(), replied_at timestamptz
+);
 create table if not exists public.payment_methods (
- id uuid primary key default gen_random_uuid(), name text not null, details text, enabled boolean not null default false);
+ id uuid primary key default gen_random_uuid(), name text not null, details text,
+ enabled boolean not null default false
+);
 create table if not exists public.store_settings (
- id boolean primary key default true check(id), store_name text not null default 'Loza & Sokkar', settings jsonb not null default '{}'::jsonb);
+ id boolean primary key default true check(id), store_name text not null default 'Loza & Sokkar',
+ settings jsonb not null default '{}'::jsonb
+);
+
 alter table public.products enable row level security;
 alter table public.orders enable row level security;
 alter table public.messages enable row level security;
 alter table public.payment_methods enable row level security;
 alter table public.store_settings enable row level security;
--- Public storefront can read active products and enabled payment methods only.
-create policy "public read active products" on public.products for select using (active=true);
-create policy "public read enabled payments" on public.payment_methods for select using (enabled=true);
--- Customers can submit orders/messages, but cannot read customer records.
-create policy "customer submit orders" on public.orders for insert with check (
- length(trim(customer_name)) between 2 and 100 and length(trim(phone)) between 7 and 30 and
- length(trim(city)) between 2 and 100 and length(trim(address)) between 5 and 500 and
- length(coalesce(notes,'')) <= 1000 and jsonb_typeof(items)='array' and jsonb_array_length(items) between 1 and 30 and
- status='new' and total>=0);
-create policy "customer submit messages" on public.messages for insert with check (
- length(trim(body)) between 2 and 2000 and length(coalesce(customer_name,'')) <= 100 and
- length(coalesce(phone,'')) between 7 and 30 and status='new' and reply is null);
--- Owner-only policies must be configured using the actual owner's Supabase auth UID before deployment.
--- Replace OWNER_UID_HERE and execute these policies after creating the owner account.
--- create policy "owner manage products" on public.products for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
--- create policy "owner manage orders" on public.orders for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
--- create policy "owner manage messages" on public.messages for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
--- create policy "owner manage payments" on public.payment_methods for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
--- create policy "owner manage settings" on public.store_settings for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
 
--- Indexes for admin order/message inboxes and storefront catalog.
+-- Re-runnable policies.
+drop policy if exists "public read active products" on public.products;
+drop policy if exists "owner manage products" on public.products;
+drop policy if exists "customer submit orders" on public.orders;
+drop policy if exists "owner manage orders" on public.orders;
+drop policy if exists "customer submit messages" on public.messages;
+drop policy if exists "owner manage messages" on public.messages;
+drop policy if exists "public read enabled payments" on public.payment_methods;
+drop policy if exists "owner manage payments" on public.payment_methods;
+drop policy if exists "owner manage settings" on public.store_settings;
+
+-- Public catalog: read-only, active records only.
+create policy "public read active products" on public.products for select to anon, authenticated using (active=true);
+create policy "public read enabled payments" on public.payment_methods for select to anon, authenticated using (enabled=true);
+
+-- Customer forms may INSERT only; they cannot read other customers' records.
+create policy "customer submit orders" on public.orders for insert to anon, authenticated with check (
+ length(trim(customer_name)) between 2 and 100
+ and length(trim(phone)) between 7 and 30
+ and length(trim(city)) between 2 and 100
+ and length(trim(address)) between 5 and 500
+ and length(coalesce(notes,'')) <= 1000
+ and length(coalesce(payment_method,'')) between 2 and 100
+ and jsonb_typeof(items)='array'
+ and jsonb_array_length(items) between 1 and 30
+ and status='new' and total>=0
+);
+create policy "customer submit messages" on public.messages for insert to anon, authenticated with check (
+ length(trim(body)) between 2 and 2000
+ and length(coalesce(customer_name,'')) <= 100
+ and length(coalesce(phone,'')) between 7 and 30
+ and status='new' and reply is null
+);
+
+-- Admin access is restricted to users whose app_metadata.role is set to "owner".
+-- Set that claim using the SQL statement below after creating the owner's Auth user.
+create policy "owner manage products" on public.products for all to authenticated
+ using ((auth.jwt()->'app_metadata'->>'role')='owner')
+ with check ((auth.jwt()->'app_metadata'->>'role')='owner');
+create policy "owner manage orders" on public.orders for all to authenticated
+ using ((auth.jwt()->'app_metadata'->>'role')='owner')
+ with check ((auth.jwt()->'app_metadata'->>'role')='owner');
+create policy "owner manage messages" on public.messages for all to authenticated
+ using ((auth.jwt()->'app_metadata'->>'role')='owner')
+ with check ((auth.jwt()->'app_metadata'->>'role')='owner');
+create policy "owner manage payments" on public.payment_methods for all to authenticated
+ using ((auth.jwt()->'app_metadata'->>'role')='owner')
+ with check ((auth.jwt()->'app_metadata'->>'role')='owner');
+create policy "owner manage settings" on public.store_settings for all to authenticated
+ using ((auth.jwt()->'app_metadata'->>'role')='owner')
+ with check ((auth.jwt()->'app_metadata'->>'role')='owner');
+
 create index if not exists products_active_idx on public.products(active);
+create index if not exists products_created_at_idx on public.products(created_at desc);
 create index if not exists orders_created_at_idx on public.orders(created_at desc);
 create index if not exists messages_created_at_idx on public.messages(created_at desc);
+
+-- Mark exactly one existing Supabase Auth user as the owner:
+-- update auth.users
+-- set raw_app_meta_data = coalesce(raw_app_meta_data,'{}'::jsonb) || '{"role":"owner"}'::jsonb
+-- where email = 'OWNER_EMAIL_HERE';
+
+-- Product image bucket. Public users can view images; only owner can upload/change/delete.
+insert into storage.buckets (id,name,public)
+values ('loza-products','loza-products',true)
+on conflict (id) do update set public=true;
+drop policy if exists "public view Loza product images" on storage.objects;
+drop policy if exists "owner upload Loza product images" on storage.objects;
+drop policy if exists "owner update Loza product images" on storage.objects;
+drop policy if exists "owner delete Loza product images" on storage.objects;
+create policy "public view Loza product images" on storage.objects for select to anon,authenticated
+ using (bucket_id='loza-products');
+create policy "owner upload Loza product images" on storage.objects for insert to authenticated
+ with check (bucket_id='loza-products' and (auth.jwt()->'app_metadata'->>'role')='owner');
+create policy "owner update Loza product images" on storage.objects for update to authenticated
+ using (bucket_id='loza-products' and (auth.jwt()->'app_metadata'->>'role')='owner')
+ with check (bucket_id='loza-products' and (auth.jwt()->'app_metadata'->>'role')='owner');
+create policy "owner delete Loza product images" on storage.objects for delete to authenticated
+ using (bucket_id='loza-products' and (auth.jwt()->'app_metadata'->>'role')='owner');
