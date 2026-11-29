@@ -34,7 +34,7 @@
   const headers={apikey:c.key,'Content-Type':'application/json'};
   if(s?.access_token)headers.Authorization='Bearer '+s.access_token;
   else if(c.key.startsWith('eyJ'))headers.Authorization='Bearer '+c.key;
-  if(method==='POST'||method==='PATCH')headers.Prefer='return=representation,resolution=merge-duplicates';
+  if(method==='POST')headers.Prefer='return=representation,resolution=merge-duplicates';else if(method==='PATCH')headers.Prefer='return=representation';
   const res=await fetch(c.url+'/rest/v1/'+table+(query?'?'+query:''),{method,headers,body:body===null?undefined:JSON.stringify(body)});
   const raw=await res.text();if(!res.ok)throw Error('Supabase '+res.status+': '+raw.slice(0,350));
   if(!raw)return null;try{return JSON.parse(raw)}catch{return raw}
