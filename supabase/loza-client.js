@@ -38,6 +38,7 @@
   if(!raw)return null;try{return JSON.parse(raw)}catch{return raw}
  }
  const one=(table,row)=>request(table,'POST',row,'on_conflict=id');
+ const update=(table,id,row)=>request(table,'PATCH',row,'id=eq.'+encodeURIComponent(id));
  const remove=(table,id)=>request(table,'DELETE',null,'id=eq.'+encodeURIComponent(id));
  async function uploadImage(file){
   const c=config(),s=session();if(!c.url||!c.key||!s?.access_token)throw Error('سجّلي دخول المالك لرفع الصور إلى Storage');
@@ -48,7 +49,7 @@
   return c.url+'/storage/v1/object/public/loza-products/'+path;
  }
  window.LozaDB={
-  config,session,save,clear,signIn,signOut,request,upsert:one,remove,uploadImage,
+  config,session,save,clear,signIn,signOut,request,upsert:one,update,remove,uploadImage,
   products:()=>request('products','GET',null,'active=eq.true&select=*&order=created_at.desc'),
   adminProducts:()=>request('products','GET',null,'select=*&order=created_at.desc'),
   orders:()=>request('orders','GET',null,'select=*&order=created_at.desc'),
