@@ -1,25 +1,52 @@
-/* Loza & Sokkar optional Supabase REST adapter.
- * Configure with project URL and anon/public key only. Never use service-role keys here.
- * Static GitHub Pages apps require RLS policies for every exposed table.
- */
+/* Loza & Sokkar Supabase browser client.
+   Only the project anon/publishable key belongs here. Never add a service_role key.
+*/
 (function(){
- const KEY='loza_supabase_config';
- function config(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}
- function save(url,key){url=String(url||'').trim().replace(/\\/$/,'');key=String(key||'').trim();
-  if(!/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co$/i.test(url))throw Error('Supabase URL غير صحيح');
-  if(!key||key.length<20)throw Error('Anon key غير صحيح');
-  localStorage.setItem(KEY,JSON.stringify({url,key}));}
- function clear(){localStorage.removeItem(KEY)}
+ const CONFIG_KEY='loza_supabase_config', SESSION_KEY='loza_supabase_session';
+ const config=()=>{try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{return {}}};
+ const session=()=>{try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}};
+ function save(url,key){
+  url=String(url||'').trim().replace(/\\/$/,'');key=String(key||'').trim();
+  if(!/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co$/i.test(url))throw Error('رابط مشروع Supabase غير صحيح');
+  if(!key||key.length<20)throw Error('Anon / publishable key غير صحيح');
+  localStorage.setItem(CONFIG_KEY,JSON.stringify({url,key}));
+ }
+ function clear(){localStorage.removeItem(CONFIG_KEY);localStorage.removeItem(SESSION_KEY)}
+ async function auth(path,body){
+  const c=config();if(!c.url||!c.key)throw Error('احفظ رابط Supabase وAnon key أولاً');
+  const res=await fetch(c.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw Error(data.msg||data.message||data.error_description||'فشل تسجيل الدخول ('+res.status+')');
+  return data;
+ }
+ async function signIn(email,password){
+  const data=await auth('token?grant_type=password',{email:String(email||'').trim(),password:String(password||'')});
+  localStorage.setItem(SESSION_KEY,JSON.stringify(data));return data;
+ }
+ async function signOut(){
+  const c=config(),s=session();if(c.url&&c.key&&s?.access_token)await fetch(c.url+'/auth/v1/logout',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+s.access_token}});
+  localStorage.removeItem(SESSION_KEY);
+ }
  async function request(table,method='GET',body=null,query=''){
   const c=config();if(!c.url||!c.key)throw Error('Supabase غير متصل');
-  const res=await fetch(c.url+'/rest/v1/'+table+(query?'?'+query:''),{method,headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json',Prefer:method==='POST'?'return=representation':''},body:body?JSON.stringify(body):undefined});
-  if(!res.ok)throw Error('Supabase error '+res.status+': '+(await res.text()).slice(0,300));
-  return res.status===204?null:res.json();
+  const s=session(),token=s?.access_token||c.key;
+  const headers={apikey:c.key,Authorization:'Bearer '+token,'Content-Type':'application/json'};
+  if(method==='POST'||method==='PATCH')headers.Prefer='return=representation,resolution=merge-duplicates';
+  const res=await fetch(c.url+'/rest/v1/'+table+(query?'?'+query:''),{method,headers,body:body===null?undefined:JSON.stringify(body)});
+  const raw=await res.text();if(!res.ok)throw Error('Supabase '+res.status+': '+raw.slice(0,350));
+  if(!raw)return null;try{return JSON.parse(raw)}catch{return raw}
  }
- window.LozaDB={config,save,clear,request,
+ const one=(table,row)=>request(table,'POST',row,'on_conflict=id');
+ const remove=(table,id)=>request(table,'DELETE',null,'id=eq.'+encodeURIComponent(id));
+ window.LozaDB={
+  config,session,save,clear,signIn,signOut,request,upsert:one,remove,
   products:()=>request('products','GET',null,'active=eq.true&select=*&order=created_at.desc'),
-  sendMessage:payload=>request('messages','POST',payload),
+  adminProducts:()=>request('products','GET',null,'select=*&order=created_at.desc'),
+  orders:()=>request('orders','GET',null,'select=*&order=created_at.desc'),
+  messages:()=>request('messages','GET',null,'select=*&order=created_at.desc'),
+  payments:()=>request('payment_methods','GET',null,'enabled=eq.true&select=*'),
+  adminPayments:()=>request('payment_methods','GET',null,'select=*'),
   submitOrder:payload=>request('orders','POST',payload),
-  payments:()=>request('payment_methods','GET',null,'enabled=eq.true&select=*')
+  sendMessage:payload=>request('messages','POST',payload)
  };
 })();
