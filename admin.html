@@ -70,7 +70,7 @@ async function cloudPush(){
   await cloudSyncOrders();
   await cloudSyncTable('messages',messages.filter(m=>isCloudId(m.id)),m=>({customer_name:m.name||'عميل',phone:m.phone||'',body:m.body||'',status:m.status==='جديدة'?'new':m.status||'new',reply:m.reply||null}));
   localStorage.setItem('loza_products',JSON.stringify(products));localStorage.setItem('loza_orders',JSON.stringify(orders));localStorage.setItem('loza_messages',JSON.stringify(messages));localStorage.setItem('loza_payments',JSON.stringify(payments));
-  cloudStatus('متصل — آخر حفظ ناجح '+new Date().toLocaleTimeString('ar-EG'));
+  draw();cloudStatus('متصل — آخر حفظ ناجح '+new Date().toLocaleTimeString('ar-EG'));
  }finally{cloudBusy=false}
 }
 (function restoreCloudFields(){const c=LozaDB.config();if(c.url)document.getElementById('supabaseUrl').value=c.url;if(c.key)document.getElementById('supabaseAnonKey').value=c.key;if(LozaDB.session()?.access_token)cloudStatus('جلسة المالك محفوظة؛ اضغطي تحديث من قاعدة البيانات')})();
