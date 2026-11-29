@@ -6,7 +6,7 @@
  const config=()=>{try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{return {}}};
  const session=()=>{try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}};
  function save(url,key){
-  url=String(url||'').trim().replace(/\\/+$/,'');key=String(key||'').trim();
+  url=String(url||'').trim();while(url.endsWith('/'))url=url.slice(0,-1);key=String(key||'').trim();
   let parsed;try{parsed=new URL(url)}catch{throw Error('رابط مشروع Supabase غير صحيح')}
   if(parsed.protocol!=='https:'||!parsed.hostname.endsWith('.supabase.co')||parsed.pathname!=='/')throw Error('رابط مشروع Supabase غير صحيح');
   if(!key||key.length<20)throw Error('Anon / publishable key غير صحيح');
