@@ -93,6 +93,56 @@ create policy "owner manage settings" on public.store_settings for all to authen
  using ((auth.jwt()->'app_metadata'->>'role')='owner')
  with check ((auth.jwt()->'app_metadata'->>'role')='owner');
 
+-- Validate stock and calculate order totals from authoritative database prices.
+-- The trigger runs only on INSERT; admin status edits use PATCH and do not decrement stock again.
+create or replace function public.loza_validate_order_before_insert()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+declare
+ item jsonb;
+ product_id_value uuid;
+ quantity_value integer;
+ product_row record;
+ normalized_items jsonb := '[]'::jsonb;
+ calculated_total numeric(10,2) := 0;
+begin
+ if jsonb_typeof(new.items) <> 'array' or jsonb_array_length(new.items) < 1 or jsonb_array_length(new.items) > 30 then
+  raise exception 'Invalid order items';
+ end if;
+ for item in select value from jsonb_array_elements(new.items)
+ loop
+  begin
+   product_id_value := (item->>'product_id')::uuid;
+   quantity_value := coalesce(nullif(item->>'quantity','')::integer, nullif(item->>'qty','')::integer, 0);
+  exception when others then
+   raise exception 'Invalid product or quantity in order';
+  end;
+  if quantity_value < 1 or quantity_value > 30 then raise exception 'Invalid product quantity'; end if;
+  select id,name,price,stock into product_row
+   from public.products
+   where id=product_id_value and active=true
+   for update;
+  if not found then raise exception 'Product is unavailable'; end if;
+  if product_row.stock < quantity_value then raise exception 'Insufficient stock for %',product_row.name; end if;
+  update public.products set stock=stock-quantity_value,updated_at=now() where id=product_id_value;
+  calculated_total := calculated_total + product_row.price * quantity_value;
+  normalized_items := normalized_items || jsonb_build_array(jsonb_build_object(
+   'product_id',product_row.id,'name',product_row.name,'quantity',quantity_value,'price',product_row.price
+  ));
+ end loop;
+ new.items := normalized_items;
+ new.total := calculated_total;
+ return new;
+end;
+$;
+drop trigger if exists loza_validate_order_before_insert_trigger on public.orders;
+create trigger loza_validate_order_before_insert_trigger
+before insert on public.orders
+for each row execute function public.loza_validate_order_before_insert();
+
 create index if not exists products_active_idx on public.products(active);
 create index if not exists products_created_at_idx on public.products(created_at desc);
 create index if not exists orders_created_at_idx on public.orders(created_at desc);
