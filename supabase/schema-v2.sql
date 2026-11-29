@@ -20,6 +20,8 @@ create table if not exists public.orders (
  status text not null default 'new', total numeric(10,2) not null check(total>=0),
  items jsonb not null default '[]'::jsonb, created_at timestamptz not null default now()
 );
+alter table public.orders add column if not exists idempotency_key uuid;
+create unique index if not exists orders_idempotency_key_idx on public.orders(idempotency_key) where idempotency_key is not null;
 create table if not exists public.messages (
  id uuid primary key default gen_random_uuid(), customer_name text, phone text, email text,
  body text not null, reply text, status text not null default 'new',
