@@ -6,8 +6,9 @@
  const config=()=>{try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{return {}}};
  const session=()=>{try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}};
  function save(url,key){
-  url=String(url||'').trim().replace(/\\/$/,'');key=String(key||'').trim();
-  if(!/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co$/i.test(url))throw Error('رابط مشروع Supabase غير صحيح');
+  url=String(url||'').trim().replace(/\\/+$/,'');key=String(key||'').trim();
+  let parsed;try{parsed=new URL(url)}catch{throw Error('رابط مشروع Supabase غير صحيح')}
+  if(parsed.protocol!=='https:'||!parsed.hostname.endsWith('.supabase.co')||parsed.pathname!=='/')throw Error('رابط مشروع Supabase غير صحيح');
   if(!key||key.length<20)throw Error('Anon / publishable key غير صحيح');
   localStorage.setItem(CONFIG_KEY,JSON.stringify({url,key}));
  }
@@ -38,8 +39,16 @@
  }
  const one=(table,row)=>request(table,'POST',row,'on_conflict=id');
  const remove=(table,id)=>request(table,'DELETE',null,'id=eq.'+encodeURIComponent(id));
+ async function uploadImage(file){
+  const c=config(),s=session();if(!c.url||!c.key||!s?.access_token)throw Error('سجّلي دخول المالك لرفع الصور إلى Storage');
+  const ext=(String(file.name||'image.jpg').split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path=Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+  const res=await fetch(c.url+'/storage/v1/object/loza-products/'+path,{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+s.access_token,'Content-Type':file.type||'image/jpeg','x-upsert':'true'},body:file});
+  if(!res.ok)throw Error('فشل رفع الصورة: '+(await res.text()).slice(0,250));
+  return c.url+'/storage/v1/object/public/loza-products/'+path;
+ }
  window.LozaDB={
-  config,session,save,clear,signIn,signOut,request,upsert:one,remove,
+  config,session,save,clear,signIn,signOut,request,upsert:one,remove,uploadImage,
   products:()=>request('products','GET',null,'active=eq.true&select=*&order=created_at.desc'),
   adminProducts:()=>request('products','GET',null,'select=*&order=created_at.desc'),
   orders:()=>request('orders','GET',null,'select=*&order=created_at.desc'),
