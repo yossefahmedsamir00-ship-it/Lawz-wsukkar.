@@ -26,8 +26,14 @@ alter table public.store_settings enable row level security;
 create policy "public read active products" on public.products for select using (active=true);
 create policy "public read enabled payments" on public.payment_methods for select using (enabled=true);
 -- Customers can submit orders/messages, but cannot read customer records.
-create policy "customer submit orders" on public.orders for insert with check (true);
-create policy "customer submit messages" on public.messages for insert with check (true);
+create policy "customer submit orders" on public.orders for insert with check (
+ length(trim(customer_name)) between 2 and 100 and length(trim(phone)) between 7 and 30 and
+ length(trim(city)) between 2 and 100 and length(trim(address)) between 5 and 500 and
+ length(coalesce(notes,'')) <= 1000 and jsonb_typeof(items)='array' and jsonb_array_length(items) between 1 and 30 and
+ status='new' and total>=0);
+create policy "customer submit messages" on public.messages for insert with check (
+ length(trim(body)) between 2 and 2000 and length(coalesce(customer_name,'')) <= 100 and
+ length(coalesce(phone,'')) between 7 and 30 and status='new' and reply is null);
 -- Owner-only policies must be configured using the actual owner's Supabase auth UID before deployment.
 -- Replace OWNER_UID_HERE and execute these policies after creating the owner account.
 -- create policy "owner manage products" on public.products for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
@@ -35,3 +41,8 @@ create policy "customer submit messages" on public.messages for insert with chec
 -- create policy "owner manage messages" on public.messages for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
 -- create policy "owner manage payments" on public.payment_methods for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
 -- create policy "owner manage settings" on public.store_settings for all to authenticated using (auth.uid() = 'OWNER_UID_HERE'::uuid) with check (auth.uid() = 'OWNER_UID_HERE'::uuid);
+
+-- Indexes for admin order/message inboxes and storefront catalog.
+create index if not exists products_active_idx on public.products(active);
+create index if not exists orders_created_at_idx on public.orders(created_at desc);
+create index if not exists messages_created_at_idx on public.messages(created_at desc);
