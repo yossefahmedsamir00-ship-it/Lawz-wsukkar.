@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: node scripts/check-inline-js.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
