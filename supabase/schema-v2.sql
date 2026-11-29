@@ -15,7 +15,7 @@ alter table public.products add column if not exists emoji text default '✨';
 alter table public.products add column if not exists description text default '';
 
 create table if not exists public.orders (
- id uuid primary key default gen_random_uuid(), customer_name text not null, phone text not null,
+ id uuid primary key default gen_random_uuid(), idempotency_key uuid unique, customer_name text not null, phone text not null,
  city text not null, address text not null, notes text, payment_method text,
  status text not null default 'new', total numeric(10,2) not null check(total>=0),
  items jsonb not null default '[]'::jsonb, created_at timestamptz not null default now()
