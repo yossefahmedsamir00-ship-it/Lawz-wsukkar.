@@ -50,6 +50,16 @@ async function cloudSyncTable(table,items,map){
  for(const id of known)if(!current.includes(id))await LozaDB.remove(table,id);
  localStorage.setItem('loza_cloud_ids_'+table,JSON.stringify(current));
 }
+async function cloudSyncOrders(){
+ const known=get('loza_cloud_ids_orders',[]),rows=orders.filter(o=>isCloudId(o.id)),current=[];
+ for(const o of rows){
+  const parts=String(o.customer?.address||'الأردن').split(/[،,]/),city=(parts.shift()||'الأردن').trim()||'الأردن',address=parts.join('، ').trim()||String(o.customer?.address||'غير محدد');
+  await LozaDB.update('orders',o.id,{city,address,notes:o.customer?.notes||'',payment_method:o.customer?.payment||'غير محدد',status:({'جديد':'new','قيد التجهيز':'preparing','تم الشحن':'shipped','تم التسليم':'delivered','ملغي':'cancelled'}[o.status]||'new')});
+  current.push(o.id);
+ }
+ for(const id of known)if(!current.includes(id))await LozaDB.remove('orders',id);
+ localStorage.setItem('loza_cloud_ids_orders',JSON.stringify(current));
+}
 async function cloudPush(){
  if(!LozaDB.session()?.access_token||cloudBusy)return;
  cloudBusy=true;cloudStatus('جارٍ حفظ التعديلات...');
@@ -57,7 +67,7 @@ async function cloudPush(){
   for(const p of products){if(typeof p.image==='string'&&p.image.startsWith('data:')){const blob=await (await fetch(p.image)).blob();p.image=await LozaDB.uploadImage(blob)}}
   await cloudSyncTable('products',products,p=>({name:p.name,category:p.cat,description:'',price:+p.price,stock:+p.stock,threshold:+p.threshold||3,emoji:p.emoji||'✨',image_url:p.image||null,active:true}));
   await cloudSyncTable('payment_methods',payments,p=>({name:p.name,details:p.details||'',enabled:!!p.enabled}));
-  await cloudSyncTable('orders',orders.filter(o=>isCloudId(o.id)),o=>({customer_name:o.customer?.name||'عميل',phone:o.customer?.phone||'',city:(o.customer?.address||'الأردن').split(/[،,]/)[0].trim()||'الأردن',address:o.customer?.address||'غير محدد',notes:o.customer?.notes||'',payment_method:o.customer?.payment||'غير محدد',status:({'جديد':'new','قيد التجهيز':'preparing','تم الشحن':'shipped','تم التسليم':'delivered','ملغي':'cancelled'}[o.status]||'new'),total:+o.total||0,items:Array.isArray(o.items)?o.items:[]}));
+  await cloudSyncOrders();
   await cloudSyncTable('messages',messages.filter(m=>isCloudId(m.id)),m=>({customer_name:m.name||'عميل',phone:m.phone||'',body:m.body||'',status:m.status==='جديدة'?'new':m.status||'new',reply:m.reply||null}));
   localStorage.setItem('loza_products',JSON.stringify(products));localStorage.setItem('loza_orders',JSON.stringify(orders));localStorage.setItem('loza_messages',JSON.stringify(messages));localStorage.setItem('loza_payments',JSON.stringify(payments));
   cloudStatus('متصل — آخر حفظ ناجح '+new Date().toLocaleTimeString('ar-EG'));
