@@ -95,7 +95,8 @@ create policy "owner manage settings" on public.store_settings for all to authen
 
 -- Validate stock and calculate order totals from authoritative database prices.
 -- The trigger runs only on INSERT; admin status edits use PATCH and do not decrement stock again.
-create or replace function public.loza_validate_order_before_insert()
+create schema if not exists private;
+create or replace function private.loza_validate_order_before_insert()
 returns trigger
 language plpgsql
 security definer
@@ -109,6 +110,7 @@ declare
  normalized_items jsonb := '[]'::jsonb;
  calculated_total numeric(10,2) := 0;
 begin
+ if pg_trigger_depth() < 1 then raise exception 'This function is trigger-only'; end if;
  if jsonb_typeof(new.items) <> 'array' or jsonb_array_length(new.items) < 1 or jsonb_array_length(new.items) > 30 then
   raise exception 'Invalid order items';
  end if;
@@ -141,7 +143,15 @@ $;
 drop trigger if exists loza_validate_order_before_insert_trigger on public.orders;
 create trigger loza_validate_order_before_insert_trigger
 before insert on public.orders
-for each row execute function public.loza_validate_order_before_insert();
+for each row execute function private.loza_validate_order_before_insert();
+revoke all on function private.loza_validate_order_before_insert() from public, anon, authenticated;
+
+-- Explicit Data API grants; RLS above remains the row-level security boundary.
+grant usage on schema public to anon, authenticated;
+grant select on public.products, public.payment_methods to anon, authenticated;
+grant insert on public.orders, public.messages to anon, authenticated;
+grant select, insert, update, delete on public.products, public.orders, public.messages,
+ public.payment_methods, public.store_settings to authenticated;
 
 create index if not exists products_active_idx on public.products(active);
 create index if not exists products_created_at_idx on public.products(created_at desc);
