@@ -35,7 +35,7 @@ To create it:
 3. Create a repository secret with the exact name above and paste the full JSON key file contents as its value.
 4. Do not commit the JSON key, put it in site code, or share it in chat. Anyone with this key may be able to deploy to the Firebase project.
 
-After the secret exists, the next push to `main` that changes a Hosting file will trigger the live deployment workflow automatically.
+After saving the secret, open the repository Actions tab, select “Deploy Loza & Sokkar to Firebase Hosting”, choose the `main` branch, and click “Run workflow”. Future pushes to Hosting files on `main` deploy automatically.
 
 ## Status
 Firebase deployment and Supabase schema setup must be completed and tested in their dashboards before calling this site production-ready. Local browser storage remains available when cloud configuration is absent.
