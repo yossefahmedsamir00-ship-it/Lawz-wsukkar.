@@ -34,6 +34,7 @@ To create it:
 2. Open the GitHub repository Settings → Secrets and variables → Actions.
 3. Create a repository secret with the exact name above and paste the full JSON key file contents as its value.
 4. Do not commit the JSON key, put it in site code, or share it in chat. Anyone with this key may be able to deploy to the Firebase project.
+5. The secret value must be the raw contents of the downloaded JSON private-key file, beginning with `{` and containing fields such as `type`, `project_id`, `private_key`, and `client_email`. Do not paste the Firebase Admin SDK JavaScript snippet (for example, `var admin = ...`) or the file path.
 
 After saving the secret, open the repository Actions tab, select “Deploy Loza & Sokkar to Firebase Hosting”, choose the `main` branch, and click “Run workflow”. Future pushes to Hosting files on `main` deploy automatically.
 
