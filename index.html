@@ -158,4 +158,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  window.render();
 })();
 </script>
+
+<style id="loza-desktop-hero-refinement">
+@media(min-width:701px){
+ .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;direction:rtl!important;align-items:center!important;min-height:clamp(430px,48vw,620px)!important;padding:clamp(28px,5vw,72px)!important;gap:clamp(24px,4vw,56px)!important;border-radius:28px!important;overflow:hidden!important}
+ .hero .art{grid-column:1!important;grid-row:1!important;width:100%!important;min-height:clamp(360px,40vw,520px)!important;border-radius:24px!important;background-position:center!important;background-size:cover!important;box-shadow:0 24px 60px #0006!important}
+ .hero>div:last-child{grid-column:2!important;grid-row:1!important;text-align:right!important;max-width:680px!important;margin-inline-start:auto!important}
+ .hero h1{line-height:1.12!important;margin:0 0 18px!important}.hero h2{line-height:1.5!important}.hero p{max-width:55ch!important;line-height:1.9!important;font-size:clamp(16px,1.4vw,19px)!important}
+}
+</style>
 </body></html>
