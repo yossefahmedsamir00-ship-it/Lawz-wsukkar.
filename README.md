@@ -25,5 +25,17 @@ firebase deploy --only hosting
 
 Do not select a build directory: this is a static HTML/JS project. Confirm the Firebase project ID and deployment output before sharing a live Hosting URL.
 
+## One-time Firebase deploy authorization
+The live deploy workflow expects a GitHub Actions repository secret named:
+`FIREBASE_SERVICE_ACCOUNT_LOZA_AND_SOKAR`
+
+To create it:
+1. In Firebase Console, open Project settings → Service accounts → Generate new private key for project `loza-and-sokar`.
+2. Open the GitHub repository Settings → Secrets and variables → Actions.
+3. Create a repository secret with the exact name above and paste the full JSON key file contents as its value.
+4. Do not commit the JSON key, put it in site code, or share it in chat. Anyone with this key may be able to deploy to the Firebase project.
+
+After the secret exists, the next push to `main` that changes a Hosting file will trigger the live deployment workflow automatically.
+
 ## Status
 Firebase deployment and Supabase schema setup must be completed and tested in their dashboards before calling this site production-ready. Local browser storage remains available when cloud configuration is absent.
