@@ -3,7 +3,11 @@
 */
 (function(){
  const CONFIG_KEY='loza_supabase_config', SESSION_KEY='loza_supabase_session';
- const config=()=>{try{return JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')}catch{return {}}};
+ const DEFAULT_CONFIG={
+  url:'https://kndqyctegqypvxzdydcy.supabase.co',
+  key:'sb_publishable_KWoyePVPyvPY1KduLllX7w_ldHxukTV'
+ };
+ const config=()=>{try{const saved=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}');return {url:saved.url||DEFAULT_CONFIG.url,key:saved.key||DEFAULT_CONFIG.key}}catch{return DEFAULT_CONFIG}};
  const session=()=>{try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}};
  function save(url,key){
   url=String(url||'').trim();while(url.endsWith('/'))url=url.slice(0,-1);key=String(key||'').trim();
