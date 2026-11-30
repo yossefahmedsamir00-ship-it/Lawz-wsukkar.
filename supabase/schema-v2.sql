@@ -52,6 +52,8 @@ drop policy if exists "customer submit messages" on public.messages;
 drop policy if exists "owner manage messages" on public.messages;
 drop policy if exists "public read enabled payments" on public.payment_methods;
 drop policy if exists "owner manage payments" on public.payment_methods;
+drop policy if exists "public read store settings" on public.store_settings;
+create policy "public read store settings" on public.store_settings for select to anon, authenticated using (true);
 drop policy if exists "owner manage settings" on public.store_settings;
 
 -- Public catalog: read-only, active records only.
@@ -150,7 +152,7 @@ revoke all on function private.loza_validate_order_before_insert() from public, 
 
 -- Explicit Data API grants; RLS above remains the row-level security boundary.
 grant usage on schema public to anon, authenticated;
-grant select on public.products, public.payment_methods to anon, authenticated;
+grant select on public.products, public.payment_methods, public.store_settings to anon, authenticated;
 grant insert on public.orders, public.messages to anon, authenticated;
 grant select, insert, update, delete on public.products, public.orders, public.messages,
  public.payment_methods, public.store_settings to authenticated;
