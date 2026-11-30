@@ -1,0 +1,35 @@
+name: Deploy Loza & Sokkar to Firebase Hosting
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "admin.html"
+      - "supabase/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - ".github/workflows/firebase-hosting.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LOZA_AND_SOKAR }}
+          projectId: loza-and-sokar
+          channelId: live
