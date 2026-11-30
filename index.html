@@ -175,9 +175,29 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 <script id="loza-assistant-start-closed">
 (function(){const panel=document.getElementById('lozaChat');if(panel)panel.classList.remove('open');const avatar=document.querySelector('#lozaGirl .avatar');if(avatar){avatar.setAttribute('role','button');avatar.setAttribute('tabindex','0');avatar.setAttribute('aria-label','فتح مساعد لوزا');avatar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lozaChatToggle()}})}document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel?.classList.contains('open'))panel.classList.remove('open')})})();
 </script>
-</body></html>
-<!-- Store contact/social config: replace these values with the store's official links. -->
 <script id="loza-contact-config">
-window.LOZA_CONTACT_CONFIG=window.LOZA_CONTACT_CONFIG||{whatsapp:'',instagram:'',facebook:'',tiktok:''};
-(function(){const cfg=window.LOZA_CONTACT_CONFIG,foot=document.querySelector('.footer');if(!foot)return;let social=document.createElement('div');social.className='loza-social-links';social.setAttribute('aria-label','روابط المتجر');[['instagram','Instagram'],['facebook','Facebook'],['tiktok','TikTok']].forEach(([k,label])=>{let u=String(cfg[k]||'').trim();if(/^https:\/\//i.test(u)){let a=document.createElement('a');a.href=u;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';social.appendChild(a)}});foot.appendChild(social);let phone=String(cfg.whatsapp||'').replace(/[^0-9]/g,'');if(phone){let a=document.createElement('a');a.className='loza-whatsapp';a.href='https://wa.me/'+phone;a.target='_blank';a.rel='noopener noreferrer';a.textContent='تواصلي عبر WhatsApp';a.setAttribute('aria-label','تواصل مع متجر لوزا وسكر عبر واتساب');document.body.appendChild(a)}let st=document.createElement('style');st.textContent='.loza-social-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px}.loza-social-links a,.loza-whatsapp{color:#f3d79b;border:1px solid #d6b36b55;border-radius:24px;padding:10px 14px;text-decoration:none}.loza-whatsapp{position:fixed;right:12px;bottom:12px;z-index:25;background:#17271d;border-color:#4c9b68;box-shadow:0 8px 20px #0007}@media(max-width:700px){.loza-whatsapp{right:8px;bottom:8px;padding:9px 12px}}';document.head.appendChild(st)})();
+(function(){
+ const labels={instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok'};
+ const allowed={instagram:['instagram.com'],facebook:['facebook.com','fb.com'],tiktok:['tiktok.com']};
+ function safeSocial(kind,value){try{const u=new URL(String(value||''));return u.protocol==='https:'&&allowed[kind].some(h=>u.hostname===h||u.hostname.endsWith('.'+h))?u.href:''}catch{return ''}}
+ function apply(cfg){
+  const foot=document.querySelector('.footer');if(!foot)return;
+  let social=foot.querySelector('.loza-social-links');
+  if(!social){social=document.createElement('div');social.className='loza-social-links';social.setAttribute('aria-label','روابط المتجر');foot.appendChild(social)}
+  social.replaceChildren();
+  Object.keys(labels).forEach(key=>{const href=safeSocial(key,cfg[key]);if(!href)return;const link=document.createElement('a');link.href=href;link.textContent=labels[key];link.target='_blank';link.rel='noopener noreferrer';social.appendChild(link)});
+  const existing=document.querySelector('.loza-whatsapp');if(existing)existing.remove();
+  const digits=String(cfg.whatsapp||'').replace(/\D/g,'');
+  if(digits.length>=8&&digits.length<=15){const link=document.createElement('a');link.className='loza-whatsapp';link.href='https://wa.me/'+digits+'?text='+encodeURIComponent('مرحبًا، عندي استفسار عن منتجات لوزا و سكر.');link.target='_blank';link.rel='noopener noreferrer';link.textContent='تواصلي عبر WhatsApp';link.setAttribute('aria-label','التواصل مع متجر لوزا و سكر عبر WhatsApp');document.body.appendChild(link)}
+ }
+ async function init(){
+  let cfg={whatsapp:'',instagram:'',facebook:'',tiktok:''};
+  try{if(window.LozaDB?.storeSettings){const rows=await LozaDB.storeSettings(),row=Array.isArray(rows)?rows[0]:rows;if(row?.settings&&typeof row.settings==='object')cfg={...cfg,...row.settings}}}catch(error){console.warn('Store contact settings unavailable; hiding unconfigured links.',error)}
+  window.LOZA_CONTACT_CONFIG=cfg;apply(cfg);
+ }
+ const start=()=>init();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ const style=document.createElement('style');style.textContent='.loza-social-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px}.loza-social-links a,.loza-whatsapp{color:#f3d79b;border:1px solid #d6b36b55;border-radius:24px;padding:10px 14px;text-decoration:none}.loza-whatsapp{position:fixed;right:12px;bottom:12px;z-index:25;background:#17271d;border-color:#4c9b68;box-shadow:0 8px 20px #0007}@media(max-width:700px){.loza-whatsapp{right:8px;bottom:8px;padding:9px 12px}}';document.head.appendChild(style);
+})();
 </script>
+</body></html>
