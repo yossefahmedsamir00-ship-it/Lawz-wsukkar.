@@ -7,7 +7,7 @@ on:
     paths:
       - "index.html"
       - "admin.html"
-      - "supabase/**"
+      - "supabase/loza-client.js"
       - "firebase.json"
       - ".firebaserc"
       - ".github/workflows/firebase-hosting.yml"
