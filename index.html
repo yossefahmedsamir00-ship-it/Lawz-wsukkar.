@@ -90,4 +90,55 @@ lozaCloudSync();
 function customerChatToggle(){let el=document.getElementById('lozaCustomerChat');el.classList.toggle('open');if(el.classList.contains('open'))customerHistory()}
 function customerHistory(){let ms=JSON.parse(localStorage.getItem('loza_messages')||'[]');let hist=ms.filter(m=>m.phone===document.getElementById('chatPhone').value&&m.phone).slice(-5);document.getElementById('chatLocalHistory').innerHTML=hist.map(m=>'<div class="chatMsg">'+m.body+(m.reply?'<hr><b>رد المتجر:</b> '+m.reply:'')+'</div>').join('')}
 async function customerSendMessage(){let name=document.getElementById('chatName').value.trim(),phone=document.getElementById('chatPhone').value.trim(),body=document.getElementById('chatBodyText').value.trim();if(!name||!phone||!body)return msg('اكتبي الاسم ورقم الهاتف والرسالة');let ms=JSON.parse(localStorage.getItem('loza_messages')||'[]');let item={id:Date.now(),name,phone,body,status:'جديدة',createdAt:Date.now()};ms.push(item);localStorage.setItem('loza_messages',JSON.stringify(ms));document.getElementById('chatBodyText').value='';customerHistory();msg('حُفظت الرسالة محليًا');if(window.LozaDB&&LozaDB.config().url){try{let rows=await LozaDB.sendMessage({customer_name:name,phone,body,status:'new'});if(Array.isArray(rows)&&rows[0]?.id){item.id=rows[0].id;item.createdAt=rows[0].created_at||item.createdAt;ms[ms.length-1]=item;localStorage.setItem('loza_messages',JSON.stringify(ms));msg('تم إرسال الرسالة للـ Database')}else msg('الرسالة محفوظة محليًا')}catch(e){console.warn('Cloud message failed',e);msg('تعذر الاتصال؛ الرسالة محفوظة محليًا')}}customerHistory()}
+</script><style>/* Accessible mobile shopping + polished assistant */
+#lozaGirl{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:min(340px,92vw);align-items:center}
+#lozaGirl .avatar{width:64px;height:64px;flex-shrink:0;background:linear-gradient(145deg,#f5d4c5,#a85d78 60%,#432537);box-shadow:0 0 0 4px #d9ad5625,0 8px 24px #0009;font-size:30px;position:relative}
+#lozaGirl .avatar:after{content:"";position:absolute;inset:-5px;border:1px solid #d9ad5688;border-radius:50%;animation:lozaPulse 3s infinite}
+#lozaGirl .bubble{background:linear-gradient(135deg,#382632f5,#1a1319f5);border:1px solid #d9ad56;border-radius:18px 18px 18px 7px;padding:11px 13px;box-shadow:0 12px 32px #0009;font-size:13px;line-height:1.6}
+#lozaGirl .bubble button{display:inline-flex;align-items:center;justify-content:center;margin-top:6px}
+#lozaChat{width:min(370px,calc(100vw - 24px));max-height:min(70vh,620px);bottom:calc(88px + env(safe-area-inset-bottom));left:12px;padding:0;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#241923,#111);border-color:#d9ad56;display:none}
+#lozaChat.open{display:flex;flex-direction:column}
+#lozaChat .chatHead{position:sticky;top:0;background:linear-gradient(110deg,#4a2d3b,#1a1419);padding:14px;border-bottom:1px solid #9b7246;display:flex;align-items:center;gap:10px}
+#lozaChat .chatHead .chatAvatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#f4d5c7,#a65c76);display:grid;place-items:center;font-size:23px}
+#lozaChat .chatHead .close{float:none;margin-inline-start:auto}
+#lozaChat .chatContent{padding:12px;overflow:auto}
+#lozaChat .msg{border:1px solid #604455;background:#302431;padding:11px;border-radius:14px;margin:8px 0;line-height:1.65}
+#lozaChat .msg.productMsg{background:#1b171b;border-color:#564438}
+#lozaChat .chatSearch{width:100%;background:#100e11;color:#fff;border:1px solid #72533e;border-radius:13px;padding:12px;margin:8px 0}
+#lozaChat button{border-radius:30px;padding:9px 13px;min-height:40px}
+#lozaChat .chatQuick{display:flex;flex-wrap:wrap;gap:6px}
+#lozaChat .chatQuick button{background:#382936;color:#f7e9d8;border:1px solid #78566b}
+@keyframes lozaPulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.07);opacity:.3}}
+#lozaCustomerChat{margin:18px 3%;border:1px solid #6a4d35;border-radius:18px;background:#171317;overflow:hidden}
+#lozaCustomerChat .chatToggle{width:100%;padding:15px;background:linear-gradient(110deg,#3b2734,#1a1418);color:#f4d17b;text-align:right;font-weight:800}
+#lozaCustomerChat .chatBody{display:none;padding:14px}
+#lozaCustomerChat.open .chatBody{display:block}
+#lozaCustomerChat .chatMsg{padding:10px;margin:8px 0;background:#292029;border:1px solid #44323f;border-radius:12px}
+@media(max-width:700px){
+  body{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  #lozaGirl{bottom:calc(8px + env(safe-area-inset-bottom));left:8px;max-width:calc(100vw - 16px)}
+  #lozaGirl .avatar{width:55px;height:55px}
+  #lozaGirl .bubble{font-size:12px;padding:9px 11px}
+  #lozaChat{left:8px;right:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));max-height:76dvh}
+  #lozaChat .chatContent{max-height:calc(76dvh - 72px)}
+  #lozaCustomerChat{margin:14px 10px}
+  .head>div:last-child{gap:6px}
+  .hero .art{border-radius:16px}
+  .modal{padding:8px;align-items:end}
+  .modalbox{max-height:88dvh;width:100%;border-radius:22px 22px 12px 12px}
+  .cart{height:100dvh;padding:16px}
+  button,input,select,textarea{font-size:16px}
+}
+</style>
+<script>
+(function(){
+const panel=document.getElementById('lozaChat');
+if(!panel)return;
+panel.innerHTML='<div class="chatHead"><div class="chatAvatar">👩🏻</div><div><b>لوزا ✨</b><div style="font-size:12px;color:#ddc9b4">مساعد التسوق</div></div><button class="close" onclick="lozaChatToggle()">✕</button></div><div class="chatContent"><div id="lozaChatMsgs"><div class="msg">أهلًا! أقدر أساعدك تلاقي القطعة المناسبة بسرعة. اختاري قسم أو ابحثي بالاسم.</div></div><input class="chatSearch" id="lozaAssistantSearch" placeholder="اكتبي اسم قطعة أو نوع..." oninput="lozaAssistantSearch(this.value)"><div class="chatQuick"><button onclick="lozaHelp(\'سلاسل\')">سلاسل</button><button onclick="lozaHelp(\'أساور\')">أساور</button><button onclick="lozaHelp(\'حلق\')">حلق</button><button onclick="lozaHelp(\'خواتم\')">خواتم</button><button onclick="lozaHelp(\'الأقل سعرًا\')">الأقل سعرًا</button><button onclick="lozaHelp(\'الكل\')">كل المنتجات</button><button onclick="lozaAssistantCart()">السلة</button></div></div>';
+window.lozaAssistantSearch=function(q){let box=document.getElementById('lozaChatMsgs');if(!box)return;let found=products.filter(p=>p.stock>0&&String(p.name+' '+p.cat).includes(q.trim()));if(!q.trim()){box.innerHTML='<div class="msg">اكتبي اسم منتج أو قسم.</div>';return}box.innerHTML='<div class="msg">نتائج البحث: '+q+'</div>'+found.slice(0,4).map(p=>lozaAssistantCard(p)).join('')||(found.length?'':'<div class="msg">مش لاقية نتيجة مطابقة، جرّبي قسم تاني.</div>');};
+window.lozaAssistantCard=function(p){return '<div class="msg productMsg"><b>'+p.name+'</b><br>'+p.price+' د.أ · المتاح '+p.stock+'<br><button onclick="details('+jsId(p.id)+')">عرض التفاصيل</button> <button onclick="add('+jsId(p.id)+')">إضافة للسلة</button></div>'};
+window.lozaAssistantCart=function(){lozaChatToggle();cartOpen()};
+const oldHelp=window.lozaHelp;
+window.lozaHelp=function(q){let list=products.filter(p=>p.stock>0);if(['سلاسل','أساور','حلق','خواتم'].includes(q))list=list.filter(p=>p.cat===q);else if(q==='الأقل سعرًا')list.sort((a,b)=>a.price-b.price);list=list.slice(0,4);let box=document.getElementById('lozaChatMsgs');box.innerHTML='<div class="msg">اختيارك: '+q+'</div>'+list.map(p=>lozaAssistantCard(p)).join('')+(list.length?'':'<div class="msg">لا توجد منتجات متاحة هنا حاليًا.</div>');};
+})();
 </script></body></html>
