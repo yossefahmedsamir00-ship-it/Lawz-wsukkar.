@@ -103,7 +103,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public
-as $
+as $$
 declare
  item jsonb;
  product_id_value uuid;
@@ -141,7 +141,7 @@ begin
  new.total := calculated_total;
  return new;
 end;
-$;
+$$;
 drop trigger if exists loza_validate_order_before_insert_trigger on public.orders;
 create trigger loza_validate_order_before_insert_trigger
 before insert on public.orders
