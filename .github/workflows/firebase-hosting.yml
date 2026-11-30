@@ -23,7 +23,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && vars.FIREBASE_DEPLOY_SERVICE_ACCOUNT != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -41,8 +40,8 @@ jobs:
       - name: Authenticate to Google Cloud without a service-account key
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.FIREBASE_DEPLOY_SERVICE_ACCOUNT }}
+          workload_identity_provider: projects/601681356964/locations/global/workloadIdentityPools/github-loza-pool/providers/github-loza-provider
+          service_account: github-firebase-deploy@loza-and-sokar.iam.gserviceaccount.com
           create_credentials_file: true
           export_environment_variables: true
 
