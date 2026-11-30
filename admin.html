@@ -4,6 +4,42 @@
 :root{--bg:#090909;--p:#151515;--p2:#1e1e1e;--gold:#d9ad56;--gold2:#f1cb73;--line:#353535;--ink:#f7f1e7;--muted:#aaa;--red:#e57373}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:20px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0}.brand{font-size:24px;font-weight:900;color:var(--gold2)}.btn{border:0;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#111;padding:11px 17px;border-radius:13px;font-weight:800}.ghost{background:#222;color:var(--gold2);border:1px solid #55442b;border-radius:12px;padding:10px 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:#1a1a1a;color:#eee;border:1px solid #333;padding:10px 15px;border-radius:99px}.tab.active{background:var(--gold);color:#111}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.box{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}.stat strong{font-size:28px;color:var(--gold2);display:block}.muted{color:var(--muted)}.view{display:none}.view.active{display:block}.tablewrap{overflow:auto}table{width:100%;min-width:620px;border-collapse:collapse}td,th{text-align:right;padding:12px;border-bottom:1px solid #333}th{color:var(--gold2)}input,textarea,select{background:#222;color:white;border:1px solid #444;border-radius:11px;padding:11px;width:100%;margin:5px 0 12px}label{display:block;color:#ccc}.actions{display:flex;gap:6px;flex-wrap:wrap}.danger{color:#ffaaaa;border:1px solid #773333;background:#261414;padding:8px;border-radius:9px}.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px;border-bottom:1px solid #333;flex-wrap:wrap}.pill{border-radius:99px;background:#332817;color:var(--gold2);padding:5px 10px}.login{max-width:430px;margin:10vh auto;background:var(--p);padding:24px;border:1px solid #4c3c26;border-radius:22px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:15px}.modal.open{display:grid}.dialog{width:min(520px,100%);background:var(--p);padding:22px;border:1px solid #55442b;border-radius:20px;max-height:90vh;overflow:auto}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.stat,.box,.row{animation:rise .45s ease both}.tab,.btn,.ghost{transition:transform .18s ease,filter .18s ease}.btn:hover,.ghost:hover,.tab:hover{transform:translateY(-2px);filter:brightness(1.12)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.toast{position:fixed;bottom:15px;left:15px;background:var(--gold);color:#111;padding:12px 16px;border-radius:12px;display:none}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}@media(max-width:420px){.stats{grid-template-columns:1fr}}
 /* Refined admin login backdrop */
 .login{background:linear-gradient(145deg,#151515eF,#100c0ae8),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 24px 70px #0009;backdrop-filter:blur(8px);border-color:#d9ad5670}
+/* Mobile-first dashboard usability */
+html{scroll-behavior:smooth}
+.wrap{padding:clamp(10px,3vw,20px)}
+.tabs{position:sticky;top:0;z-index:8;background:#090909f2;padding:10px 0;margin:8px 0 16px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-height:44px}
+.box{padding:clamp(12px,3vw,18px)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.actions button,.btn,.ghost,.danger{min-height:42px}
+.modal{padding:8px;align-items:end}
+.dialog{max-height:88dvh;width:100%;border-radius:22px 22px 12px 12px}
+@media(max-width:700px){
+.wrap{padding:10px}
+.head{align-items:flex-start}
+.head>div:first-child{max-width:100%}
+.brand{font-size:19px}
+.head .actions{width:100%;display:flex}
+.head .actions>*{flex:1}
+.head .actions button{width:100%;min-height:44px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{padding:12px;font-size:14px;margin:5px 0}
+.stat strong{font-size:22px}
+.tabs{margin:12px -2px;padding:8px 2px}
+.box{margin:10px 0;border-radius:16px}
+.row{display:flex;flex-direction:column;gap:10px}
+.row>div{width:100%;max-width:100%}
+.actions{width:100%}
+.actions button{flex:1}
+.tablewrap{-webkit-overflow-scrolling:touch}
+table{min-width:580px}
+.login{margin:6vh auto;padding:20px}
+.login .btn{width:100%;min-height:48px}
+input,textarea,select{font-size:16px;min-height:44px}
+#app .box h2{font-size:20px}
+.toast{left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center}
+}
+@media(max-width:380px){.stats{gap:6px}.stat{font-size:12px}.stat strong{font-size:20px}}
 </style></head><body><div class="wrap">
 <div id="loginView" class="login"><div class="brand">♢ LOZA & SOKKAR</div><h1>لوحة الإدارة</h1><p class="muted">دخول تد.أريبي لهذه النسخة المحلية</p><label>رمز الدخول</label><input id="pass" type="password" placeholder="رمز الدخول"><button class="btn" onclick="login()">دخول</button><p class="muted" style="font-size:12px">تنبيه: الرمز التد.أريبي داخل الكود ليس حماية حقيقية. لا تستخدمي هذه النسخة لإدارة بيانات حساسة.</p></div>
 <div id="app" style="display:none"><header class="head"><div><div class="brand">♢ LOZA & SOKKAR</div><small class="muted">Admin dashboard · نسخة تد.أريبية LocalStorage</small></div><div class="actions"><a href="./index.html"><button class="ghost">عرض المتد.أر</button></a><button class="ghost" onclick="logout()">خرود.أ</button></div></header>
