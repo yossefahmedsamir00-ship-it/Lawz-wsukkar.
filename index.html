@@ -77,11 +77,13 @@ function lozaHelp(q){let box=document.getElementById('lozaChatMsgs'),list=produc
 async function lozaCloudSync(){
  if(!window.LozaDB||!LozaDB.config().url)return;
  try{
-  const rows=await LozaDB.products();
-  if(Array.isArray(rows)&&rows.length){
-   products=rows.map(r=>({id:r.id,name:r.name,cat:r.category||'أخرى',price:Number(r.price||0),stock:Number(r.stock||0),threshold:Number(r.threshold||3),emoji:r.emoji||'✨',image:r.image_url||r.image||''}));
+  const [rows,pays]=await Promise.all([LozaDB.products(),LozaDB.payments()]);
+  if(Array.isArray(rows)){
+   if(rows.length)products=rows.map(r=>({id:r.id,name:r.name,cat:r.category||'أخرى',price:Number(r.price||0),stock:Number(r.stock||0),threshold:Number(r.threshold||3),emoji:r.emoji||'✨',image:r.image_url||r.image||''}));
+   else products=[];
    renderProducts();renderCart();
   }
+  if(Array.isArray(pays)&&pays.length){payments=pays.map(r=>({id:r.id,name:r.name,details:r.details||'',enabled:!!r.enabled}));localStorage.setItem('loza_payments',JSON.stringify(payments));renderCart()}
  }catch(e){console.warn('Cloud catalog unavailable; local catalog retained.',e)}
 }
 lozaCloudSync();
