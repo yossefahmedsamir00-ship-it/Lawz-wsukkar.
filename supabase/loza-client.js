@@ -62,6 +62,8 @@
   messages:()=>request('messages','GET',null,'select=*&order=created_at.desc'),
   payments:()=>request('payment_methods','GET',null,'enabled=eq.true&select=*'),
   adminPayments:()=>request('payment_methods','GET',null,'select=*'),
+  storeSettings:()=>request('store_settings','GET',null,'id=eq.true&select=id,store_name,settings&limit=1'),
+  saveStoreSettings:settings=>request('store_settings','POST',{id:true,store_name:String(settings?.storeName||'Loza & Sokkar'),settings:settings||{}},'on_conflict=id'),
   submitOrder:payload=>request('orders','POST',payload),
   sendMessage:payload=>request('messages','POST',payload)
  };
