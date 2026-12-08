@@ -124,7 +124,7 @@ Deno.serve(async (request: Request) => {
       if (customerName.length < 2 || body.length < 2 || digits.length < 7) {
         return respond({ ok: false, error: "راجعي الاسم ورقم الهاتف والرسالة." }, 400);
       }
-      if (!/^[0-9+()\s.-]{7,30}$/.test(phone)) {
+      if (!/^(?:\+|00)[0-9()\s.-]{7,28}$/.test(phone) || digits.length < 8 || digits.length > 15) {
         return respond({ ok: false, error: "صيغة رقم الهاتف غير صحيحة." }, 400);
       }
 
