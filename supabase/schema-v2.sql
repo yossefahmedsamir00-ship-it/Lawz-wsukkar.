@@ -293,4 +293,3 @@ drop trigger if exists loza_restore_stock_on_order_cancel_trigger on public.orde
 create trigger loza_restore_stock_on_order_cancel_trigger
 before update of status on public.orders
 for each row execute function private.loza_restore_stock_on_order_cancel();
-for each row execute function private.loza_restore_stock_on_order_cancel();
