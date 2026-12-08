@@ -87,7 +87,9 @@
   adminPayments:()=>request('payment_methods','GET',null,'select=*'),
   expenses:()=>request('expenses','GET',null,'select=*&order=expense_date.desc,created_at.desc'),
   storeSettings:()=>request('store_settings','GET',null,'id=eq.true&select=id,store_name,settings&limit=1'),
+  storefrontSettings:()=>request('storefront_settings','GET',null,'id=eq.true&select=id,store_name,whatsapp,instagram,facebook,tiktok&limit=1'),
   saveStoreSettings,
+  saveStorefrontSettings:settings=>request('storefront_settings','POST',{id:true,store_name:String(settings?.storeName||'Loza & Sokkar'),whatsapp:String(settings?.whatsapp||'')||null,instagram:String(settings?.instagram||'')||null,facebook:String(settings?.facebook||'')||null,tiktok:String(settings?.tiktok||'')||null,updated_at:new Date().toISOString()},'on_conflict=id','return=representation,resolution=merge-duplicates'),
   submitOrder:payload=>request('orders','POST',payload),
   sendMessage:payload=>request('messages','POST',payload)
  };
