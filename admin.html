@@ -114,6 +114,7 @@ async function cloudPush(){
   await cloudSyncTable('payment_methods',payments,p=>({name:p.name,details:p.details||'',enabled:!!p.enabled}));
   await cloudSyncTable('expenses',expenses,e=>({title:e.name,amount:+e.amount,expense_date:String(e.date||new Date().toISOString()).slice(0,10),notes:e.notes||''}));
   await LozaDB.saveStoreSettings(settings);
+  await LozaDB.saveStorefrontSettings(settings);
   await cloudSyncOrders();
   await cloudSyncTable('messages',messages.filter(m=>isCloudId(m.id)),m=>({customer_name:m.name||'عميل',phone:m.phone||'',body:m.body||'',status:(m.status==='تم الرد'||m.status==='replied')?'replied':'new',reply:m.reply||null,replied_at:m.repliedAt||null}));
   localStorage.setItem('loza_products',JSON.stringify(products));localStorage.setItem('loza_orders',JSON.stringify(orders));localStorage.setItem('loza_messages',JSON.stringify(messages));localStorage.setItem('loza_payments',JSON.stringify(payments));localStorage.setItem('loza_expenses',JSON.stringify(expenses));
