@@ -18,6 +18,7 @@ create table if not exists public.orders (
  id uuid primary key default gen_random_uuid(), idempotency_key uuid unique, customer_name text not null, phone text not null,
  city text not null, address text not null, notes text, payment_method text,
  status text not null default 'new', total numeric(10,2) not null check(total>=0),
+ payment_receipt_path text, payment_status text not null default 'pending',
  items jsonb not null default '[]'::jsonb, created_at timestamptz not null default now()
 );
 alter table public.orders add column if not exists idempotency_key uuid;
@@ -30,6 +31,9 @@ create table if not exists public.messages (
 );
 create table if not exists public.payment_methods (
  id uuid primary key default gen_random_uuid(), name text not null, details text,
+ method_type text not null default 'manual' check (method_type in ('manual','cash_on_delivery','bank_transfer','wallet','payment_link','other')),
+ account_name text, account_identifier text, payment_url text, instructions text,
+ sort_order integer not null default 0, requires_receipt boolean not null default false, icon_url text,
  enabled boolean not null default false
 );
 create table if not exists public.store_settings (
