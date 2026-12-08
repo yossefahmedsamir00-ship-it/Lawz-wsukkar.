@@ -183,6 +183,7 @@ grant select, insert, update, delete on public.products, public.orders, public.m
  public.payment_methods, public.store_settings, public.storefront_settings to authenticated;
 revoke all on public.store_settings from anon, public;
 revoke all on public.storefront_settings from public;
+revoke insert, update, delete on public.storefront_settings from anon;
 revoke all on public.expenses from anon, public;
 grant select, insert, update, delete on public.expenses to authenticated;
 
