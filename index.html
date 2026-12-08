@@ -11,8 +11,59 @@
 
 .social{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.social a{padding:8px 12px;border:1px solid var(--gold);border-radius:99px;color:var(--gold2);text-decoration:none}.wa{position:fixed;right:15px;bottom:15px;z-index:8;background:#25d366;color:#09220f;border-radius:99px;padding:12px 16px;text-decoration:none;font-weight:800;display:none}
 </style>
-<style>@keyframes lozaFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.hero,.story{animation:lozaFadeUp .6s ease both}.product{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.product:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0007}.btn,.outline,.buy,.filter{transition:transform .18s ease,filter .18s ease}.btn:hover,.outline:hover,.buy:hover,.filter:hover{transform:translateY(-2px);filter:brightness(1.1)}.modal.open .modalbox,.overlay.open .cart{animation:lozaFadeUp .25s ease}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style><body><div class="top">✧ لوزا و سكر — إكسسوارات مختارة بعناية ✧</div><header class="head"><div><div class="logo">♢ Loza & Sokkar</div><small style="color:#b5a07b">Accessories · More Than Style</small></div><nav><a href="#shop">المنتجات</a><a href="#shop">الأقسام</a><a href="#story">من نحن</a><a href="#footer">تواصل معنا</a></nav><div><button class="outline" onclick="cartOpen()">🛒 السلة <span id="count">0</span></button> </div></header>
-<main id="store"><section class="hero"><div class="art">✧ LOZA<br>& SOKKAR ✧</div><div><small style="color:var(--gold2)">LOZA & SOKKAR · ACCESSORIES</small><h1>لوزا و سكر</h1><h2 style="color:var(--gold2)">إكسسواراتك .. بطريقتك الخاصة 💛</h2><p>تصاميم عصرية .. جودة عالية .. أسعار مميزة</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">تسوق الآن 🛍</button></div></section><section style="display:grid;grid-template-columns:repeat(4,1fr);padding:20px 3%;border-bottom:1px solid #333;text-align:center;color:var(--gold2);gap:10px"><div>🎁<p>تغليف فاخر</p></div><div>🚚<p>شحن سريع</p></div><div>🛡️<p>دفع آمن ومتعدد الطرق</p></div><div>🎧<p>دعم فني</p></div></section><section class="section" id="shop"><h2>✧ أحدث المنتجات</h2><div id="filters" class="filters"></div><div id="products" class="products"></div></section><section class="story" id="story"><div><h2 style="color:var(--gold2)">حكايتنا تبدأ من التفاصيل</h2><p>مساحة لكل قطعة بتحكي ذوقك. اختيارات مميزة تضيف لمسة خاصة لكل يوم.</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView()">تسوقي الآن</button></div><div class="art">♡ ✨</div></section><section class="section" id="contact"><h2>✧ تواصلي معانا</h2><p style="color:#bbb">عندك استفسار؟ ابعتي رسالتك وفريق لوزا و سكر هيتواصل معاكي.</p><form id="contactForm" class="box"><label>الاسم</label><input name="name" required maxlength="100" autocomplete="name"><label>رقم الهاتف</label><input name="phone" required minlength="7" maxlength="30" inputmode="tel" autocomplete="tel"><label>رسالتك</label><textarea name="body" required minlength="2" maxlength="2000" rows="4"></textarea><button class="btn" id="sendMessageBtn">إرسال الرسالة</button><p id="contactStatus" role="status" style="color:#bbb"></p></form></section></main>
+<style>@keyframes lozaFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.hero,.story{animation:lozaFadeUp .6s ease both}.product{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.product:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0007}.btn,.outline,.buy,.filter{transition:transform .18s ease,filter .18s ease}.btn:hover,.outline:hover,.buy:hover,.filter:hover{transform:translateY(-2px);filter:brightness(1.1)}.modal.open .modalbox,.overlay.open .cart{animation:lozaFadeUp .25s ease}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style><body><div class="top">✧ لوزا و سكر — إكسسوارات مختارة بعناية ✧</div><header class="head"><div><div class="logo">♢ Loza & Sokkar</div><small style="color:#b5a07b">Accessories · More Than Style</small></div><nav><a href="#shop">المنتجات</a><a href="#collections">الأقسام</a><a href="#story">من نحن</a><a href="#footer">تواصل معنا</a></nav><div><button class="outline" onclick="cartOpen()">🛒 السلة <span id="count">0</span></button> </div></header>
+<main id="store"><section class="hero"><div class="art">✧ LOZA<br>& SOKKAR ✧</div><div><small style="color:var(--gold2)">LOZA & SOKKAR · ACCESSORIES</small><h1>لوزا و سكر</h1><h2 style="color:var(--gold2)">تفاصيل صغيرة.. بتصنع فرحة كبيرة</h2><p>إكسسوارات، هدايا وتنسيقات مختارة بذوق</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">تسوق الآن 🛍</button></div></section><section class="store-benefits" aria-label="مميزات التسوق">
+  <div><span>✧</span><p>اختيارات متنوعة</p></div>
+  <div><span>♡</span><p>أفكار للهدايا</p></div>
+  <div><span>◈</span><p>طرق دفع متاحة</p></div>
+  <div><span>✉</span><p>تواصل مباشر</p></div>
+</section>
+<section class="section loza-collections" id="collections" aria-labelledby="collectionsTitle">
+  <div class="collection-heading">
+    <span class="collection-eyebrow">CURATED WITH LOVE · LOZA & SOKKAR</span>
+    <h2 id="collectionsTitle">تفاصيل صغيرة.. وفرحة كبيرة</h2>
+    <p>من الإكسسوارات للهدايا وتنسيقات العناية، اختيارات بتجمع بين الذوق والبهجة.</p>
+  </div>
+  <div class="collection-grid">
+    <article class="collection-card">
+      <img src="./assets/loza/necklace.jpg" alt="قلادة ذهبية متعددة الطبقات على حامل عرض بلون كريمي" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>JEWELRY</span><h3>إكسسوارات بتفاصيل راقية</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-pink.jpg" alt="تنسيق هدية وردي مع دمية صغيرة ومنتجات متنوعة" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>GIFT IDEAS</span><h3>هدايا وتنسيقات لطيفة</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-pink-beauty.jpg" alt="تنسيق وردي يضم دمية صغيرة ومستحضرات تجميل" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>BEAUTY PICKS</span><h3>اختيارات للعناية والجمال</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-red.jpg" alt="تنسيق هدية بدبدوب أحمر ومنتجات عناية" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>CUTE DETAILS</span><h3>تفاصيل مبهجة</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-cream.jpg" alt="تنسيق هدية بلون كريمي مع دمية صغيرة ومنتجات تجميل" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>THOUGHTFUL GIFTS</span><h3>هدايا مرتبة بعناية</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-blue.jpg" alt="تنسيق هدية أزرق مع دمية صغيرة وعلبة وشمعة" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>MORE TO LOVE</span><h3>اختيارات متنوعة</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+  </div>
+</section>
+<section class="section loza-howto" aria-labelledby="howtoTitle">
+  <div class="collection-heading">
+    <span class="collection-eyebrow">A SIMPLE WAY TO SHOP</span>
+    <h2 id="howtoTitle">تجربتك مع لوزا وسكر</h2>
+    <p>ثلاث خطوات بسيطة من أول الاختيار لحد إرسال طلبك.</p>
+  </div>
+  <div class="howto-grid">
+    <article><span>01</span><h3>اختاري اللي يعجبك</h3><p>تصفحي المنتجات والتفاصيل المتاحة.</p></article>
+    <article><span>02</span><h3>أضيفيه للسلة</h3><p>راجعي اختياراتك والكميات قبل إتمام الطلب.</p></article>
+    <article><span>03</span><h3>ابعتي بيانات الطلب</h3><p>اختاري طريقة الدفع المتاحة وسجلي بيانات التوصيل.</p></article>
+  </div>
+</section>
+<section class="section" id="shop"><h2>✧ أحدث المنتجات</h2><div id="filters" class="filters"></div><div id="products" class="products"></div></section><section class="story" id="story"><div><h2 style="color:var(--gold2)">حكايتنا تبدأ من التفاصيل</h2><p>مساحة لكل قطعة بتحكي ذوقك. اختيارات مميزة تضيف لمسة خاصة لكل يوم.</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView()">تسوقي الآن</button></div><div class="art">♡ ✨</div></section><section class="section" id="contact"><h2>✧ تواصلي معانا</h2><p style="color:#bbb">عندك استفسار؟ ابعتي رسالتك وفريق لوزا و سكر هيتواصل معاكي.</p><form id="contactForm" class="box"><label>الاسم</label><input name="name" required maxlength="100" autocomplete="name"><label>رقم الهاتف</label><input name="phone" required minlength="7" maxlength="30" inputmode="tel" autocomplete="tel"><label>رسالتك</label><textarea name="body" required minlength="2" maxlength="2000" rows="4"></textarea><button class="btn" id="sendMessageBtn">إرسال الرسالة</button><p id="contactStatus" role="status" style="color:#bbb"></p></form></section></main>
 
 <footer class="footer" id="footer"><div class="logo">Loza & Sokkar ♡</div><div class="social" id="social"></div><div>More Than Accessories</div></footer><a class="wa" id="wa" target="_blank" rel="noopener noreferrer">تواصلي واتساب</a>
 <div class="overlay" id="cartOverlay" onclick="cartClose(event)"><div class="cart" onclick="event.stopPropagation()"><button class="outline" onclick="cartClose()">✕</button><h2>السلة</h2><div id="cartRows"></div><h3>الإجمالي: <span id="total"></span> د.أ</h3><button class="btn" onclick="checkout()">إتمام الطلب</button></div></div><div class="modal" id="modal"><div class="modalbox"><button onclick="closeModal()" class="outline">✕</button><div id="modalContent"></div></div></div><div id="toast" class="toast" style="display:none"></div>
@@ -246,4 +297,54 @@ nav a:hover{color:#b17e56!important}
 }
 </style>
 
+<style id="loza-collections-design">
+.store-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:25px 5%;background:#fffaf5;border-bottom:1px solid #eadfd5;text-align:center}
+.store-benefits>div{display:grid;justify-items:center;gap:7px;color:#75594a}
+.store-benefits>div>span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f1e5d9;color:#a77955;font-size:21px}
+.store-benefits p{margin:0;font-size:14px;font-weight:700}
+.loza-collections,.loza-howto{padding:60px 5%!important}
+.collection-heading{text-align:center;max-width:680px;margin:0 auto 28px}
+.collection-eyebrow{display:inline-block;color:#a77852;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
+.collection-heading h2{margin:6px 0 10px!important;color:#63493c!important}
+.collection-heading p{color:#8c7b70;line-height:1.9;margin:0 auto}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.collection-card{position:relative;isolation:isolate;aspect-ratio:4/5;min-height:240px;border-radius:22px;overflow:hidden;background:#e8ded3;border:1px solid #eadbca;box-shadow:0 12px 28px #543d2912;transform:translateZ(0)}
+.collection-card:after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(180deg,transparent 0%,#211713b8 100%);z-index:1;pointer-events:none}
+.collection-card img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.collection-card:hover img{transform:scale(1.055)}
+.collection-copy{position:absolute;z-index:2;inset:auto 18px 17px;color:#fff}
+.collection-copy>span{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#f1d5ad}
+.collection-copy h3{font-size:18px;margin:6px 0 10px;line-height:1.5;color:#fff}
+.collection-copy a{display:inline-flex;align-items:center;gap:8px;color:#fff8ed;text-decoration:none;font-size:13px;font-weight:700;border-bottom:1px solid #e6c79f;padding-bottom:4px}
+.loza-howto{background:#f1e8de}
+.howto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:0 auto}
+.howto-grid article{background:#fffaf5;border:1px solid #e8dbcf;border-radius:18px;padding:22px;box-shadow:0 8px 24px #5c46320a}
+.howto-grid article>span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#efe1d2;color:#9c704e;font-weight:900}
+.howto-grid h3{font-size:17px;color:#63493c;margin:14px 0 7px}
+.howto-grid p{color:#8b7a70;line-height:1.8;font-size:14px;margin:0}
+.hero .art{background:linear-gradient(145deg,#24160a22,#160e0a33),url('./assets/loza/necklace.jpg') center 42%/cover!important;border:8px solid #fffaf4!important}
+.hero .art:after{padding:10px 14px;background:#33251c66;border:1px solid #f7e5cf66;border-radius:12px;backdrop-filter:blur(4px);font-size:clamp(19px,3vw,30px)!important}
+@media(max-width:800px){
+ .head{flex-wrap:wrap!important;gap:8px!important}
+ .head nav{display:flex!important;order:3;flex:0 0 100%;width:100%;justify-content:flex-start;gap:20px!important;overflow-x:auto;white-space:nowrap;padding:7px 1px 3px;scrollbar-width:none}
+ .head nav::-webkit-scrollbar{display:none}
+ .head nav a{flex:0 0 auto;font-size:13px}
+ .store-benefits{grid-template-columns:repeat(2,minmax(0,1fr));padding:19px 4%;gap:18px 10px}
+ .loza-collections,.loza-howto{padding:42px 4%!important}
+ .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .collection-card{min-height:200px;border-radius:17px}
+ .collection-copy{inset:auto 11px 12px}
+ .collection-copy h3{font-size:15px;margin:4px 0 8px}
+ .collection-copy a{font-size:12px}
+ .howto-grid{grid-template-columns:1fr;gap:10px}
+ .howto-grid article{padding:17px}
+}
+@media(max-width:380px){
+ .collection-grid{gap:8px}
+ .collection-card{min-height:178px}
+ .collection-copy h3{font-size:13px}
+ .collection-copy>span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.collection-card img{transition:none!important}}
+</style>
 </body></html>
