@@ -66,7 +66,7 @@
 <section class="section" id="shop"><h2>✧ أحدث المنتجات</h2><div id="filters" class="filters"></div><div id="products" class="products"></div></section><section class="story" id="story"><div><h2 style="color:var(--gold2)">حكايتنا تبدأ من التفاصيل</h2><p>مساحة لكل قطعة بتحكي ذوقك. اختيارات مميزة تضيف لمسة خاصة لكل يوم.</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView()">تسوقي الآن</button></div><div class="art">♡ ✨</div></section><section class="section" id="contact"><h2>✧ تواصلي معانا</h2><p style="color:#bbb">عندك استفسار؟ ابعتي رسالتك وفريق لوزا و سكر هيتواصل معاكي.</p><form id="contactForm" class="box"><label>الاسم</label><input name="name" required maxlength="100" autocomplete="name"><label>رقم الهاتف</label><input name="phone" required minlength="7" maxlength="30" inputmode="tel" autocomplete="tel"><label>رسالتك</label><textarea name="body" required minlength="2" maxlength="2000" rows="4"></textarea><button class="btn" id="sendMessageBtn">إرسال الرسالة</button><p id="contactStatus" role="status" style="color:#bbb"></p></form></section></main>
 
 <footer class="footer" id="footer"><div class="logo">Loza & Sokkar ♡</div><div class="social" id="social"></div><div>More Than Accessories</div></footer><a class="wa" id="wa" target="_blank" rel="noopener noreferrer">تواصلي واتساب</a>
-<div class="overlay" id="cartOverlay" onclick="cartClose(event)"><div class="cart" onclick="event.stopPropagation()"><button class="outline" onclick="cartClose()">✕</button><h2>السلة</h2><div id="cartRows"></div><h3>الإجمالي: <span id="total"></span> د.أ</h3><button class="btn" onclick="checkout()">إتمام الطلب</button></div></div><div class="modal" id="modal"><div class="modalbox"><button onclick="closeModal()" class="outline">✕</button><div id="modalContent"></div></div></div><div id="toast" class="toast" style="display:none"></div>
+<div class="overlay" id="cartOverlay" onclick="cartClose(event)"><aside class="cart lozaCartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" onclick="event.stopPropagation()"><header class="cartHeader"><div><small>LOZA & SOKKAR · YOUR BAG</small><h2 id="cartTitle">سلتك</h2><p>راجعي اختياراتك وعدّلي الكميات قبل تأكيد الطلب.</p></div><button class="cartClose" type="button" aria-label="إغلاق السلة" onclick="cartClose()">×</button></header><div class="cartBody"><div id="cartRows" aria-live="polite"></div></div><footer class="cartFooter"><div class="cartSummary"><span>عدد القطع</span><b id="cartQuantityTotal">0</b></div><div class="cartSummary cartGrandTotal"><span>الإجمالي</span><b><span id="total">0.00</span> د.أ</b></div><div class="cartActions"><button class="cartClear" id="cartClearBtn" type="button" onclick="clearCart()">إفراغ السلة</button><button class="btn" id="cartCheckoutBtn" type="button" onclick="checkout()">إتمام الطلب</button></div><p class="cartFootnote">المبلغ النهائي بيتراجع قبل تأكيد الطلب.</p></footer></aside></div><div class="modal" id="modal"><div class="modalbox"><button onclick="closeModal()" class="outline">✕</button><div id="modalContent"></div></div></div><div id="toast" class="toast" style="display:none"></div>
 <script src="./supabase/loza-client.js"></script>
 <script>
 const cats=['الكل','سلاسل','أساور','حلق','خواتم','أخرى'];const seed=[];
@@ -351,4 +351,253 @@ nav a:hover{color:#b17e56!important}
 }
 @media(prefers-reduced-motion:reduce){.collection-card img{transition:none!important}}
 </style>
-<style id="loza-private-chat-polish">#lozaCustomerChat .chatCodeRow{display:flex;gap:8px;align-items:center}#lozaCustomerChat .chatCodeRow input{flex:1;min-width:0}#lozaCustomerChat .chatCodeRow button{flex-shrink:0;white-space:nowrap}#lozaCustomerChat .chatCodeActions{display:flex;justify-content:flex-start;margin:8px 0}#lozaCustomerChat .chatCodeNotice{padding:10px;margin:10px 0;border:1px solid #80633b;border-radius:12px;color:#f4d17b;overflow-wrap:anywhere;line-height:1.7}#lozaCustomerChat #chatLocalHistory .chatMsg p{white-space:pre-wrap;overflow-wrap:anywhere}#lozaCustomerChat #chatLocalHistory .chatMsg small{opacity:.7;font-size:11px}#lozaCustomerChat button:disabled{opacity:.6;pointer-events:none}@media(max-width:430px){#lozaCustomerChat .chatCodeRow{flex-direction:column;align-items:stretch}#lozaCustomerChat .chatCodeRow button{width:100%}}</style></body></html>
+<style id="loza-private-chat-polish">#lozaCustomerChat .chatCodeRow{display:flex;gap:8px;align-items:center}#lozaCustomerChat .chatCodeRow input{flex:1;min-width:0}#lozaCustomerChat .chatCodeRow button{flex-shrink:0;white-space:nowrap}#lozaCustomerChat .chatCodeActions{display:flex;justify-content:flex-start;margin:8px 0}#lozaCustomerChat .chatCodeNotice{padding:10px;margin:10px 0;border:1px solid #80633b;border-radius:12px;color:#f4d17b;overflow-wrap:anywhere;line-height:1.7}#lozaCustomerChat #chatLocalHistory .chatMsg p{white-space:pre-wrap;overflow-wrap:anywhere}#lozaCustomerChat #chatLocalHistory .chatMsg small{opacity:.7;font-size:11px}#lozaCustomerChat button:disabled{opacity:.6;pointer-events:none}@media(max-width:430px){#lozaCustomerChat .chatCodeRow{flex-direction:column;align-items:stretch}#lozaCustomerChat .chatCodeRow button{width:100%}}</style><style id="loza-cart-assistant-v2">
+/* Premium cart drawer */
+#cartOverlay{padding:0!important;place-items:stretch!important;background:#241b19a8!important;backdrop-filter:blur(5px)!important}
+#cartOverlay .lozaCartDrawer{position:absolute!important;inset-block:0!important;inset-inline-start:0!important;width:min(480px,100%)!important;height:100dvh!important;max-height:100dvh!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#fffaf5!important;color:#463631!important;border:0!important;border-inline-end:1px solid #e3d1bd!important;box-shadow:18px 0 55px #24171322!important}
+#cartOverlay .cartHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 20px 16px;border-bottom:1px solid #eee3d9;background:linear-gradient(145deg,#fffdf9,#f7ede3)}
+#cartOverlay .cartHeader small{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#a77b55}
+#cartOverlay .cartHeader h2{margin:7px 0 4px;font-size:27px;color:#523d35}
+#cartOverlay .cartHeader p{margin:0;color:#927f73;font-size:13px;line-height:1.7}
+#cartOverlay .cartClose{width:40px;height:40px;flex:0 0 40px;border:1px solid #e4d4c5;border-radius:50%;background:#fff;color:#775c4e;font-size:25px;line-height:1}
+#cartOverlay .cartBody{flex:1;min-height:0;overflow:auto;padding:6px 18px 18px;overscroll-behavior:contain}
+#cartOverlay #cartRows{display:grid;gap:0}
+#cartOverlay .cartEmpty{display:grid;justify-items:center;text-align:center;gap:10px;padding:42px 16px;color:#8d7a6e}
+#cartOverlay .cartEmpty .emptyIcon{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#f2e5d8;color:#a77b55;font-size:32px}
+#cartOverlay .cartEmpty h3{margin:0;color:#634c40;font-size:19px}
+#cartOverlay .cartEmpty p{margin:0;line-height:1.8;font-size:13px}
+#cartOverlay .cartLine{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid #eee3da}
+#cartOverlay .cartProductImage{width:76px;height:84px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:#f0e5db;color:#a77b55;font-size:28px}
+#cartOverlay .cartProductImage img{width:100%;height:100%;object-fit:cover;display:block}
+#cartOverlay .cartProductInfo{min-width:0}
+#cartOverlay .cartProductInfo strong{display:block;color:#4d3a34;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#cartOverlay .cartProductInfo small{display:block;margin-top:3px;color:#9a877a;font-size:11px}
+#cartOverlay .cartProductPrice{display:block;margin-top:6px;color:#a8794e;font-size:13px;font-weight:900}
+#cartOverlay .cartLineControls{display:flex;align-items:center;gap:7px;margin-top:10px}
+#cartOverlay .cartQtyButton{width:30px;height:30px;border:1px solid #e3d2c1;border-radius:9px;background:#fff;color:#6e5142;font-weight:900}
+#cartOverlay .cartQtyButton:disabled{opacity:.35;cursor:not-allowed}
+#cartOverlay .cartQtyValue{min-width:17px;text-align:center;color:#5e493e;font-size:13px;font-weight:800}
+#cartOverlay .cartRemove{align-self:start;border:0;background:transparent;color:#a86b68;font-size:11px;padding:4px 0}
+#cartOverlay .cartFooter{flex:0 0 auto;padding:14px 20px calc(15px + env(safe-area-inset-bottom));border-top:1px solid #e8dbcf;background:#fffdf9;box-shadow:0 -8px 22px #503c2b08}
+#cartOverlay .cartSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0;color:#88776d;font-size:13px}
+#cartOverlay .cartSummary b{color:#59463c;font-size:14px}
+#cartOverlay .cartGrandTotal{padding:9px 0 14px;border-bottom:1px solid #eee3d9;color:#634b40;font-weight:800}
+#cartOverlay .cartGrandTotal b{color:#a77852;font-size:21px}
+#cartOverlay .cartActions{display:grid;grid-template-columns:auto 1fr;gap:9px;margin-top:14px}
+#cartOverlay .cartActions .btn{width:100%;min-height:49px}
+#cartOverlay .cartClear{border:1px solid #e5d5c7;border-radius:12px;background:#fff;color:#946f61;padding:0 14px;font-weight:700}
+#cartOverlay .cartActions button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+#cartOverlay .cartFootnote{margin:9px 0 0;text-align:center;color:#a18f83;font-size:10px;line-height:1.6}
+/* Shopping helper */
+#lozaChat{width:min(390px,calc(100vw - 24px))!important;max-height:min(76dvh,700px)!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;left:12px!important;padding:0!important;overflow:hidden!important;border:1px solid #d8b88f!important;border-radius:22px!important;background:#fffaf5!important;color:#493731!important;box-shadow:0 18px 55px #4c332a30!important}
+#lozaChat .shoppingHead{display:flex;align-items:center;gap:11px;padding:15px;background:linear-gradient(120deg,#49352e,#765442);color:#fffaf5}
+#lozaChat .shoppingAvatar{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:50%;background:#f2dfca;color:#8e6648;font-size:21px}
+#lozaChat .shoppingHead strong{display:block;font-size:15px}
+#lozaChat .shoppingHead small{display:block;margin-top:3px;color:#f1ddc8;font-size:10px;line-height:1.5}
+#lozaChat .shoppingClose{margin-inline-start:auto!important;width:34px;height:34px;padding:0!important;border:1px solid #ffffff55!important;border-radius:50%!important;background:#ffffff18!important;color:white!important;font-size:20px!important}
+#lozaChat .shoppingBody{max-height:calc(min(76dvh,700px) - 73px);overflow:auto;padding:12px;overscroll-behavior:contain}
+#lozaChat .shoppingIntro{padding:11px 12px;border:1px solid #eddfd2;border-radius:14px;background:#fff;color:#70584b;line-height:1.8;font-size:12px}
+#lozaChat .shoppingSearch{display:flex;gap:7px;margin:10px 0}
+#lozaChat .shoppingSearch input{min-width:0;flex:1;border:1px solid #e5d6c8;border-radius:12px;background:white;color:#493731;padding:12px;font-size:14px;outline:none}
+#lozaChat .shoppingSearch input:focus{border-color:#b98b61;box-shadow:0 0 0 3px #b98b611c}
+#lozaChat .shoppingSearch button{margin:0!important;border-radius:12px!important;padding:0 14px!important;background:#755342!important;color:#fff!important}
+#lozaChat .shoppingQuick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#lozaChat .shoppingQuick button{margin:0!important;border:1px solid #e4d3c2!important;border-radius:99px!important;background:#fff!important;color:#795c4d!important;padding:8px 11px!important;font-size:11px!important}
+#lozaChat .shoppingQuick button:hover{background:#f4e8dc!important}
+#lozaChat .assistantReply{margin:10px 0;padding:11px 12px;border-radius:13px;background:#f2e8df;color:#6b5043;font-size:12px;line-height:1.8}
+#lozaChat .assistantProducts{display:grid;gap:9px}
+#lozaChat .assistantProduct{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:9px;border:1px solid #eee0d3;border-radius:15px;background:#fff}
+#lozaChat .assistantProductImage{width:72px;height:78px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:#f3e9df;color:#a77955;font-size:23px}
+#lozaChat .assistantProductImage img{width:100%;height:100%;object-fit:cover}
+#lozaChat .assistantProductInfo{min-width:0}
+#lozaChat .assistantProductInfo strong{display:block;color:#513c34;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+#lozaChat .assistantProductInfo small{display:block;margin-top:2px;color:#9c8879;font-size:10px}
+#lozaChat .assistantProductInfo b{display:block;margin-top:4px;color:#a77852;font-size:12px}
+#lozaChat .assistantProductActions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+#lozaChat .assistantProductActions button{margin:0!important;border:1px solid #dfcbb8!important;border-radius:9px!important;background:#fff9f3!important;color:#785742!important;padding:6px 9px!important;font-size:10px!important}
+#lozaChat .assistantProductActions button.primary{background:#755342!important;border-color:#755342!important;color:#fff!important}
+#lozaChat .assistantDisclaimer{margin:11px 2px 0;color:#a08f83;font-size:9px;line-height:1.6;text-align:center}
+@media(max-width:480px){
+ #cartOverlay .lozaCartDrawer{width:100%!important}
+ #cartOverlay .cartHeader{padding:18px 16px 13px}
+ #cartOverlay .cartBody{padding-inline:14px}
+ #cartOverlay .cartFooter{padding-inline:16px}
+ #lozaChat{left:8px!important;right:8px!important;width:auto!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;max-height:78dvh!important}
+ #lozaChat .shoppingBody{max-height:calc(78dvh - 73px)}
+ #lozaChat .assistantProduct{grid-template-columns:66px minmax(0,1fr)}
+ #lozaChat .assistantProductImage{width:66px;height:74px}
+}
+@media(prefers-reduced-motion:reduce){#cartOverlay .lozaCartDrawer,#lozaChat *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<script id="loza-cart-assistant-v2">
+(function(){
+  const esc=window.escapeHTML||function(v){return String(v??'')};
+  const idAttr=id=>window.jsId(id);
+  function productFor(id){return (products||[]).find(p=>String(p.id)===String(id))}
+  function availableStock(p){return Math.max(0,Math.floor(Number(p?.stock)||0))}
+  window.add=function(id){
+    const p=productFor(id);
+    if(!p||availableStock(p)<=0){window.msg('المنتج غير متاح حاليًا');return}
+    let row=cart.find(x=>String(x.id)===String(id));
+    if(row){
+      if(Number(row.qty)>=availableStock(p)){window.msg('وصلتي للكمية المتاحة من المنتج');return}
+      row.qty=Number(row.qty)+1;
+    }else cart.push({id:p.id,qty:1});
+    window.save();window.renderCart();window.msg('اتضاف للسلة بنجاح');
+  };
+  window.renderCart=function(){
+    const valid=[];
+    for(const row of cart){
+      const p=productFor(row.id),stock=availableStock(p);
+      if(!p||stock<1)continue;
+      const qty=Math.max(1,Math.min(stock,Math.floor(Number(row.qty)||1)));
+      valid.push({id:p.id,qty});
+    }
+    cart=valid;
+    localStorage.setItem('loza_cart',JSON.stringify(valid));
+    const count=valid.reduce((sum,row)=>sum+row.qty,0);
+    const countEl=document.getElementById('count');
+    if(countEl)countEl.textContent=String(count);
+    const quantityEl=document.getElementById('cartQuantityTotal');
+    if(quantityEl)quantityEl.textContent=String(count);
+    const host=document.getElementById('cartRows');
+    if(host){
+      if(!valid.length){
+        host.innerHTML='<div class="cartEmpty"><div class="emptyIcon">♡</div><h3>سلتك لسه فاضية</h3><p>اختاري القطع اللي عجبتك، وهتلاقيها هنا جاهزة للمراجعة.</p><button type="button" class="outline" onclick="cartClose();document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">تصفحي المنتجات</button></div>';
+      }else{
+        host.innerHTML=valid.map(row=>{
+          const p=productFor(row.id),image=window.safeImageURL(p.image);
+          const imageHtml=image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(p.emoji||'✧');
+          const qty=row.qty,stock=availableStock(p),line=(Number(p.price)||0)*qty;
+          return '<article class="cartLine"><div class="cartProductImage">'+imageHtml+'</div><div class="cartProductInfo"><strong>'+esc(p.name)+'</strong><small>'+esc(p.cat||'منتج')+' · متاح '+stock+'</small><span class="cartProductPrice">'+line.toFixed(2)+' د.أ</span><div class="cartLineControls"><button class="cartQtyButton" type="button" aria-label="تقليل الكمية" '+(qty<=1?'disabled':'')+' onclick="cartQty('+idAttr(p.id)+',-1)">−</button><span class="cartQtyValue">'+qty+'</span><button class="cartQtyButton" type="button" aria-label="زيادة الكمية" '+(qty>=stock?'disabled':'')+' onclick="cartQty('+idAttr(p.id)+',1)">＋</button></div></div><button class="cartRemove" type="button" onclick="removeItem('+idAttr(p.id)+')">حذف</button></article>';
+        }).join('');
+      }
+    }
+    const total=valid.reduce((sum,row)=>sum+(Number(productFor(row.id)?.price)||0)*row.qty,0);
+    const totalEl=document.getElementById('total');
+    if(totalEl)totalEl.textContent=total.toFixed(2);
+    const clear=document.getElementById('cartClearBtn'),checkout=document.getElementById('cartCheckoutBtn');
+    if(clear)clear.disabled=!valid.length;
+    if(checkout)checkout.disabled=!valid.length;
+  };
+  window.removeItem=function(id){
+    const before=cart.length;
+    cart=cart.filter(row=>String(row.id)!==String(id));
+    if(cart.length!==before){window.save();window.renderCart();window.msg('اتحذف المنتج من السلة')}
+  };
+  window.cartQty=function(id,delta){
+    const row=cart.find(x=>String(x.id)===String(id)),p=productFor(id);
+    if(!row||!p)return;
+    const next=Number(row.qty)+Number(delta||0);
+    if(next<1){window.msg('استخدمي زر حذف لإزالة المنتج');return}
+    if(next>availableStock(p)){window.msg('الكمية المطلوبة أكبر من المتاح');return}
+    row.qty=next;window.save();window.renderCart();
+  };
+  window.clearCart=function(){
+    if(!cart.length)return;
+    if(!confirm('متأكدة إنك عايزة تفرغي السلة كلها؟'))return;
+    cart=[];window.save();window.renderCart();window.msg('السلة اتفرغت');
+  };
+
+  const panel=document.getElementById('lozaChat');
+  if(!panel)return;
+  panel.innerHTML=
+    '<div class="shoppingHead"><div class="shoppingAvatar">✧</div><div><strong>مساعد التسوق · لوزا</strong><small>نرشّح لك من المنتجات المتاحة في المتجر</small></div><button class="shoppingClose" type="button" aria-label="إغلاق" onclick="lozaChatToggle()">×</button></div>'+
+    '<div class="shoppingBody"><div class="shoppingIntro">قولي بتدوري على إيه، أو اختاري نوع القطعة. هعرض لك المنتجات وأسعارها والمخزون الفعلي.</div>'+
+    '<form class="shoppingSearch" onsubmit="lozaAssistantAsk(event)"><input id="lozaAssistantAskInput" maxlength="100" autocomplete="off" placeholder="مثال: عايزة خاتم أو حاجة تحت 10 د.أ"><button type="submit">بحث</button></form>'+
+    '<div class="shoppingQuick"><button type="button" onclick="lozaHelp(\'سلاسل\')">سلاسل</button><button type="button" onclick="lozaHelp(\'أساور\')">أساور</button><button type="button" onclick="lozaHelp(\'حلق\')">حلق</button><button type="button" onclick="lozaHelp(\'خواتم\')">خواتم</button><button type="button" onclick="lozaHelp(\'الأقل سعرًا\')">الأقل سعرًا</button><button type="button" onclick="lozaHelp(\'الكل\')">كل المنتجات</button><button type="button" onclick="lozaAssistantCart()">السلة</button></div>'+
+    '<div id="lozaChatMsgs"><div class="assistantReply">أهلًا بيكي! أقدر أساعدك تلاقي منتج حسب النوع أو الاسم أو ميزانيتك.</div></div>'+
+    '<p class="assistantDisclaimer">المساعد بيعتمد على بيانات المنتجات المسجلة في المتجر، ومش بيستخدم خدمة AI خارجية أو بيرسل بياناتك لطرف ثالث.</p></div>';
+
+  function norm(value){
+    return String(value??'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s.]/gu,' ').replace(/\s+/g,' ').trim();
+  }
+  function westernDigits(value){
+    return String(value??'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+  }
+  function stockProducts(){return (products||[]).filter(p=>availableStock(p)>0)}
+  function categoryFor(text){
+    if(/سلاسل|سلسله|قلاده|عقد/.test(text))return 'سلاسل';
+    if(/اساور|اسوره|سوار/.test(text))return 'أساور';
+    if(/حلق|اقراط|قرط/.test(text))return 'حلق';
+    if(/خواتم|خاتم|دبله/.test(text))return 'خواتم';
+    return '';
+  }
+  function productCard(p){
+    const image=window.safeImageURL(p.image);
+    const imageHtml=image?'<img src="'+esc(image)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(p.emoji||'✧');
+    return '<article class="assistantProduct"><div class="assistantProductImage">'+imageHtml+'</div><div class="assistantProductInfo"><strong>'+esc(p.name)+'</strong><small>'+esc(p.cat||'منتج')+' · المتاح '+availableStock(p)+'</small><b>'+Number(p.price||0).toFixed(2)+' د.أ</b><div class="assistantProductActions"><button type="button" onclick="details('+idAttr(p.id)+')">التفاصيل</button><button class="primary" type="button" onclick="add('+idAttr(p.id)+')">أضيفي للسلة</button></div></div></article>';
+  }
+  function showResults(title,reply,list){
+    const host=document.getElementById('lozaChatMsgs');
+    if(!host)return;
+    const safeList=(list||[]).slice(0,5);
+    host.innerHTML='<div class="assistantReply"><b>'+esc(title)+'</b><br>'+esc(reply)+'</div>'+
+      (safeList.length?'<div class="assistantProducts">'+safeList.map(productCard).join('')+'</div>':'<div class="assistantReply">مش لاقية منتج مطابق ضمن المخزون الحالي. جرّبي نوع تاني أو اسألي المتجر من قسم التواصل.</div>');
+    host.scrollTop=host.scrollHeight;
+  }
+  window.lozaHelp=function(query){
+    const q=norm(query),all=stockProducts();
+    let list=all.slice(),title=String(query);
+    if(['سلاسل','أساور','حلق','خواتم'].includes(query)){
+      list=list.filter(p=>norm(p.cat)===q);
+      showResults(title,'دي المنتجات المتاحة في القسم ده حاليًا.',list);
+      return;
+    }
+    if(query==='الأقل سعرًا'){
+      list.sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0));
+      showResults(title,'رتبت لك المنتجات المتاحة من الأقل سعرًا للأعلى.',list);
+      return;
+    }
+    showResults('كل المنتجات','دي المنتجات المتاحة حاليًا في المتجر.',list);
+  };
+  window.lozaAssistantAsk=function(event){
+    if(event)event.preventDefault();
+    const input=document.getElementById('lozaAssistantAskInput');
+    const raw=String(input?.value||'').trim();
+    if(!raw)return;
+    const q=norm(westernDigits(raw)),all=stockProducts();
+    const hasBudgetIntent=/(?:تحت|اقل من|اقل|بحدود|ميزانيتي|ميزانيه|حدود|حد اقصي|budget)/.test(q);
+    const budgetMatch=hasBudgetIntent?westernDigits(raw).match(/(\d+(?:[.,]\d+)?)/):null;
+    const budget=budgetMatch?Number(budgetMatch[1].replace(',','.')):null;
+    const category=categoryFor(q);
+    let list=all.slice(),reply='دي أقرب المنتجات لطلبك من الكتالوج الحالي.';
+    if(budget!==null&&Number.isFinite(budget)){
+      list=list.filter(p=>Number(p.price||0)<=budget);
+      list.sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0));
+      reply='فلترت المنتجات المتاحة بميزانية لا تتجاوز '+budget.toFixed(2)+' د.أ.';
+    }else if(/الاقل سعر|ارخص|اوفر|ميزانيه/.test(q)){
+      list.sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0));
+      reply='رتبت لك الخيارات من الأقل سعرًا للأعلى.';
+    }else if(category){
+      list=list.filter(p=>norm(p.cat)===norm(category));
+      reply='دي اختيارات القسم اللي طلبتيه.';
+    }else{
+      const terms=q.split(' ').filter(word=>word.length>1);
+      const matches=all.map(p=>({p,score:terms.reduce((score,word)=>score+(norm(p.name+' '+p.cat+' '+(p.description||'')).includes(word)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+      if(matches.length)list=matches.map(x=>x.p);
+      else list=[];
+    }
+    if(input)input.value='';
+    showResults('نتائج بحثك','عرضت لك المنتجات المطابقة والمتاحة فقط. '+reply,list);
+  };
+  window.lozaAssistantSearch=function(q){
+    const input=document.getElementById('lozaAssistantAskInput');
+    if(input)input.value=q;
+    window.lozaAssistantAsk();
+  };
+  window.lozaAssistantCart=function(){
+    window.lozaChatToggle();
+    cartOpen();
+  };
+  window.lozaChatToggle=function(){
+    panel.classList.toggle('open');
+    if(panel.classList.contains('open')){
+      const input=document.getElementById('lozaAssistantAskInput');
+      if(input)input.focus({preventScroll:true});
+    }
+  };
+  window.lozaChatToggle=window.lozaChatToggle.bind(window);
+  window.renderCart();
+})();
+</script></body></html>
