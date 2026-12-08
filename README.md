@@ -43,7 +43,7 @@ To create it:
 After saving the secret, open the repository Actions tab, select “Deploy Loza & Sokkar to Firebase Hosting”, choose the `main` branch, and click “Run workflow”. Future pushes to Hosting files on `main` deploy automatically.
 
 ## Functional baseline and remaining owner setup
-The app uses plain HTML/CSS/JavaScript with Supabase as the shared database. The storefront reads active products, enabled payment methods, and a public-only `storefront_settings` projection (store name and social/contact links). Private `store_settings` and `expenses` are owner-only; never place financial settings in the public projection. Customers can submit orders and messages through insert-only Data API permissions; the browser requests minimal responses so customer records are never exposed back to anonymous sessions. The storefront loads its product catalogue, enabled payment methods, and public contact links from Supabase on startup. The admin dashboard manages products, stock, orders, payment methods, messages, settings, and owner-only expenses.
+The app uses plain HTML/CSS/JavaScript with Supabase as the shared database. The storefront reads active products, enabled payment methods, and a public-only `storefront_settings` projection (store name and social/contact links). Private `store_settings` and `expenses` are owner-only; never place financial settings in the public projection. Customers can submit orders and messages through insert-only Data API permissions; the browser requests minimal responses so customer records are never exposed back to anonymous sessions. The storefront loads its product catalogue, enabled payment methods, and public contact links from Supabase on startup. The admin dashboard manages products, stock, orders, payment methods, messages, settings, and owner-only expenses. Cancelling an order before shipment restores its reserved stock once; shipped or delivered orders cannot be cancelled through this control.
 
 Before production use:
 - Assign the `owner` App Metadata claim to the correct owner Auth user; this repository does not guess which of the existing Auth users is the store owner.
@@ -60,3 +60,5 @@ The browser stores the Auth session in localStorage. The client refreshes short-
 - Leaked Password Protection is currently disabled in Supabase Auth settings and must be enabled in the Dashboard under Authentication → Settings → Password Security.
 - The database currently has no products or orders. Add the client's real catalogue and verify a real test order before launch.
 - The storefront contact form and Supabase-backed catalogue/checkout wiring are included in the functional-baseline branch. These changes are not live until merged and deployed.
+
+- The live project now also has a database trigger that restores inventory exactly once when an eligible order is cancelled. Reopening a cancelled order is blocked; a new order must be created instead.
