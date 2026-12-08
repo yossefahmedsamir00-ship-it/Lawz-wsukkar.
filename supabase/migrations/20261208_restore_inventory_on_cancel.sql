@@ -10,15 +10,25 @@ declare
   product_id_value uuid;
   quantity_value integer;
 begin
-  if old.status = 'cancelled' and new.status <> 'cancelled' then
-    raise exception 'Cancelled orders cannot be reopened; create a new order instead';
+  if old.status = new.status then
+    return new;
   end if;
 
-  if old.status <> 'cancelled' and new.status = 'cancelled' then
-    if old.status in ('shipped', 'delivered') then
-      raise exception 'Orders cannot be cancelled after shipment or delivery';
-    end if;
+  if old.status = 'cancelled' then
+    raise exception 'Cancelled orders are final and cannot be reopened';
+  elsif old.status = 'delivered' then
+    raise exception 'Delivered orders are final and cannot be changed';
+  elsif old.status = 'shipped' and new.status <> 'delivered' then
+    raise exception 'Shipped orders can only move to delivered';
+  elsif old.status = 'preparing' and new.status not in ('shipped', 'cancelled') then
+    raise exception 'Preparing orders can only be shipped or cancelled';
+  elsif old.status = 'new' and new.status not in ('preparing', 'cancelled') then
+    raise exception 'New orders can only move to preparing or cancelled';
+  elsif old.status not in ('new', 'preparing', 'shipped', 'delivered', 'cancelled') then
+    raise exception 'Unsupported order status transition';
+  end if;
 
+  if new.status = 'cancelled' then
     for item in
       select value from jsonb_array_elements(coalesce(old.items, '[]'::jsonb))
     loop
