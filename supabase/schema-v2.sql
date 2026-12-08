@@ -143,6 +143,12 @@ begin
  if jsonb_typeof(new.items) <> 'array' or jsonb_array_length(new.items) < 1 or jsonb_array_length(new.items) > 30 then
   raise exception 'Invalid order items';
  end if;
+ if not exists (
+  select 1 from public.payment_methods
+  where name = trim(coalesce(new.payment_method,'')) and enabled = true
+ ) then
+  raise exception 'Selected payment method is unavailable';
+ end if;
  for item in select value from jsonb_array_elements(new.items)
  loop
   begin
@@ -169,10 +175,6 @@ begin
  return new;
 end;
 $$;
-drop trigger if exists loza_validate_order_before_insert_trigger on public.orders;
-create trigger loza_validate_order_before_insert_trigger
-before insert on public.orders
-for each row execute function private.loza_validate_order_before_insert();
 revoke all on function private.loza_validate_order_before_insert() from public, anon, authenticated;
 
 -- Explicit Data API grants; RLS above remains the row-level security boundary.
