@@ -463,7 +463,7 @@ nav a:hover{color:#b17e56!important}
     const host=document.getElementById('cartRows');
     if(host){
       if(!valid.length){
-        host.innerHTML='<div class="cartEmpty"><div class="emptyIcon">♡</div><h3>سلتك لسه فاضية</h3><p>اختاري القطع اللي عجبتك، وهتلاقيها هنا جاهزة للمراجعة.</p><button type="button" class="outline" onclick="cartClose();document.getElementById(\\'shop\\').scrollIntoView({behavior:\\'smooth\\'})">تصفحي المنتجات</button></div>';
+        host.innerHTML='<div class="cartEmpty"><div class="emptyIcon">♡</div><h3>سلتك لسه فاضية</h3><p>اختاري القطع اللي عجبتك، وهتلاقيها هنا جاهزة للمراجعة.</p><button type="button" class="outline" onclick="cartClose();document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">تصفحي المنتجات</button></div>';
       }else{
         host.innerHTML=valid.map(row=>{
           const p=productFor(row.id),image=window.safeImageURL(p.image);
@@ -485,7 +485,7 @@ nav a:hover{color:#b17e56!important}
     cart=cart.filter(row=>String(row.id)!==String(id));
     if(cart.length!==before){window.save();window.renderCart();window.msg('اتحذف المنتج من السلة')}
   };
-  cartQty=function(id,delta){
+  window.cartQty=function(id,delta){
     const row=cart.find(x=>String(x.id)===String(id)),p=productFor(id);
     if(!row||!p)return;
     const next=Number(row.qty)+Number(delta||0);
@@ -505,12 +505,12 @@ nav a:hover{color:#b17e56!important}
     '<div class="shoppingHead"><div class="shoppingAvatar">✧</div><div><strong>مساعد التسوق · لوزا</strong><small>نرشّح لك من المنتجات المتاحة في المتجر</small></div><button class="shoppingClose" type="button" aria-label="إغلاق" onclick="lozaChatToggle()">×</button></div>'+
     '<div class="shoppingBody"><div class="shoppingIntro">قولي بتدوري على إيه، أو اختاري نوع القطعة. هعرض لك المنتجات وأسعارها والمخزون الفعلي.</div>'+
     '<form class="shoppingSearch" onsubmit="lozaAssistantAsk(event)"><input id="lozaAssistantAskInput" maxlength="100" autocomplete="off" placeholder="مثال: عايزة خاتم أو حاجة تحت 10 د.أ"><button type="submit">بحث</button></form>'+
-    '<div class="shoppingQuick"><button type="button" onclick="lozaHelp(\\'سلاسل\\')">سلاسل</button><button type="button" onclick="lozaHelp(\\'أساور\\')">أساور</button><button type="button" onclick="lozaHelp(\\'حلق\\')">حلق</button><button type="button" onclick="lozaHelp(\\'خواتم\\')">خواتم</button><button type="button" onclick="lozaHelp(\\'الأقل سعرًا\\')">الأقل سعرًا</button><button type="button" onclick="lozaHelp(\\'الكل\\')">كل المنتجات</button><button type="button" onclick="lozaAssistantCart()">السلة</button></div>'+
+    '<div class="shoppingQuick"><button type="button" onclick="lozaHelp(\'سلاسل\')">سلاسل</button><button type="button" onclick="lozaHelp(\'أساور\')">أساور</button><button type="button" onclick="lozaHelp(\'حلق\')">حلق</button><button type="button" onclick="lozaHelp(\'خواتم\')">خواتم</button><button type="button" onclick="lozaHelp(\'الأقل سعرًا\')">الأقل سعرًا</button><button type="button" onclick="lozaHelp(\'الكل\')">كل المنتجات</button><button type="button" onclick="lozaAssistantCart()">السلة</button></div>'+
     '<div id="lozaChatMsgs"><div class="assistantReply">أهلًا بيكي! أقدر أساعدك تلاقي منتج حسب النوع أو الاسم أو ميزانيتك.</div></div>'+
     '<p class="assistantDisclaimer">المساعد بيعتمد على بيانات المنتجات المسجلة في المتجر، ومش بيستخدم خدمة AI خارجية أو بيرسل بياناتك لطرف ثالث.</p></div>';
 
   function norm(value){
-    return String(value??'').toLowerCase().replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\\p{L}\\p{N}\\s.]/gu,' ').replace(/\\s+/g,' ').trim();
+    return String(value??'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s.]/gu,' ').replace(/\s+/g,' ').trim();
   }
   function westernDigits(value){
     return String(value??'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
@@ -558,7 +558,7 @@ nav a:hover{color:#b17e56!important}
     if(!raw)return;
     const q=norm(westernDigits(raw)),all=stockProducts();
     const hasBudgetIntent=/(?:تحت|اقل من|اقل|بحدود|ميزانيتي|ميزانيه|حدود|حد اقصي|budget)/.test(q);
-    const budgetMatch=hasBudgetIntent?westernDigits(raw).match(/(\\d+(?:[.,]\\d+)?)/):null;
+    const budgetMatch=hasBudgetIntent?westernDigits(raw).match(/(\d+(?:[.,]\d+)?)/):null;
     const budget=budgetMatch?Number(budgetMatch[1].replace(',','.')):null;
     const category=categoryFor(q);
     let list=all.slice(),reply='دي أقرب المنتجات لطلبك من الكتالوج الحالي.';
