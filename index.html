@@ -433,27 +433,27 @@ nav a:hover{color:#b17e56!important}
 (function(){
   const esc=window.escapeHTML||function(v){return String(v??'')};
   const idAttr=id=>window.jsId(id);
-  function productFor(id){return (window.products||[]).find(p=>String(p.id)===String(id))}
+  function productFor(id){return (products||[]).find(p=>String(p.id)===String(id))}
   function availableStock(p){return Math.max(0,Math.floor(Number(p?.stock)||0))}
   window.add=function(id){
     const p=productFor(id);
     if(!p||availableStock(p)<=0){window.msg('المنتج غير متاح حاليًا');return}
-    let row=window.cart.find(x=>String(x.id)===String(id));
+    let row=cart.find(x=>String(x.id)===String(id));
     if(row){
       if(Number(row.qty)>=availableStock(p)){window.msg('وصلتي للكمية المتاحة من المنتج');return}
       row.qty=Number(row.qty)+1;
-    }else window.cart.push({id:p.id,qty:1});
+    }else cart.push({id:p.id,qty:1});
     window.save();window.renderCart();window.msg('اتضاف للسلة بنجاح');
   };
   window.renderCart=function(){
     const valid=[];
-    for(const row of window.cart){
+    for(const row of cart){
       const p=productFor(row.id),stock=availableStock(p);
       if(!p||stock<1)continue;
       const qty=Math.max(1,Math.min(stock,Math.floor(Number(row.qty)||1)));
       valid.push({id:p.id,qty});
     }
-    window.cart=valid;
+    cart=valid;
     localStorage.setItem('loza_cart',JSON.stringify(valid));
     const count=valid.reduce((sum,row)=>sum+row.qty,0);
     const countEl=document.getElementById('count');
@@ -481,12 +481,12 @@ nav a:hover{color:#b17e56!important}
     if(checkout)checkout.disabled=!valid.length;
   };
   window.removeItem=function(id){
-    const before=window.cart.length;
-    window.cart=window.cart.filter(row=>String(row.id)!==String(id));
-    if(window.cart.length!==before){window.save();window.renderCart();window.msg('اتحذف المنتج من السلة')}
+    const before=cart.length;
+    cart=cart.filter(row=>String(row.id)!==String(id));
+    if(cart.length!==before){window.save();window.renderCart();window.msg('اتحذف المنتج من السلة')}
   };
-  window.cartQty=function(id,delta){
-    const row=window.cart.find(x=>String(x.id)===String(id)),p=productFor(id);
+  cartQty=function(id,delta){
+    const row=cart.find(x=>String(x.id)===String(id)),p=productFor(id);
     if(!row||!p)return;
     const next=Number(row.qty)+Number(delta||0);
     if(next<1){window.msg('استخدمي زر حذف لإزالة المنتج');return}
@@ -494,9 +494,9 @@ nav a:hover{color:#b17e56!important}
     row.qty=next;window.save();window.renderCart();
   };
   window.clearCart=function(){
-    if(!window.cart.length)return;
+    if(!cart.length)return;
     if(!confirm('متأكدة إنك عايزة تفرغي السلة كلها؟'))return;
-    window.cart=[];window.save();window.renderCart();window.msg('السلة اتفرغت');
+    cart=[];window.save();window.renderCart();window.msg('السلة اتفرغت');
   };
 
   const panel=document.getElementById('lozaChat');
@@ -515,7 +515,7 @@ nav a:hover{color:#b17e56!important}
   function westernDigits(value){
     return String(value??'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
   }
-  function stockProducts(){return (window.products||[]).filter(p=>availableStock(p)>0)}
+  function stockProducts(){return (products||[]).filter(p=>availableStock(p)>0)}
   function categoryFor(text){
     if(/سلاسل|سلسله|قلاده|عقد/.test(text))return 'سلاسل';
     if(/اساور|اسوره|سوار/.test(text))return 'أساور';
@@ -557,7 +557,8 @@ nav a:hover{color:#b17e56!important}
     const raw=String(input?.value||'').trim();
     if(!raw)return;
     const q=norm(westernDigits(raw)),all=stockProducts();
-    const budgetMatch=westernDigits(raw).match(/(?:تحت|اقل من|بحدود|ميزانيتي|ميزانيه|حدود)?\\s*(\\d+(?:[.,]\\d+)?)/);
+    const hasBudgetIntent=/(?:تحت|اقل من|اقل|بحدود|ميزانيتي|ميزانيه|حدود|حد اقصي|budget)/.test(q);
+    const budgetMatch=hasBudgetIntent?westernDigits(raw).match(/(\\d+(?:[.,]\\d+)?)/):null;
     const budget=budgetMatch?Number(budgetMatch[1].replace(',','.')):null;
     const category=categoryFor(q);
     let list=all.slice(),reply='دي أقرب المنتجات لطلبك من الكتالوج الحالي.';
@@ -587,7 +588,7 @@ nav a:hover{color:#b17e56!important}
   };
   window.lozaAssistantCart=function(){
     window.lozaChatToggle();
-    window.cartOpen();
+    cartOpen();
   };
   window.lozaChatToggle=function(){
     panel.classList.toggle('open');
