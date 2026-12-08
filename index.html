@@ -60,14 +60,14 @@ function lozaHelp(q){let box=document.getElementById('lozaChatMsgs'),list=produc
 async function lozaCloudSync(){
  if(!window.LozaDB||!LozaDB.config().url)return;
  try{
-  const [rows,pays,storeRows]=await Promise.all([LozaDB.products(),LozaDB.payments(),LozaDB.storeSettings()]);
+  const [rows,pays,storeRows]=await Promise.all([LozaDB.products(),LozaDB.payments(),LozaDB.storefrontSettings()]);
   if(Array.isArray(rows)){
    if(rows.length)products=rows.map(r=>({id:r.id,name:r.name,cat:r.category||'أخرى',price:Number(r.price||0),stock:Number(r.stock||0),threshold:Number(r.threshold||3),emoji:r.emoji||'✨',image:r.image_url||r.image||''}));
    else products=[];
    renderProducts();renderCart();
   }
   if(Array.isArray(pays)){payments=pays.map(r=>({id:r.id,name:r.name,details:r.details||'',enabled:!!r.enabled}));localStorage.setItem('loza_payments',JSON.stringify(payments));renderCart()}
-  const store=Array.isArray(storeRows)?(storeRows[0]?.settings||{}):(storeRows?.settings||{});
+  const store=Array.isArray(storeRows)?(storeRows[0]||{}):(storeRows||{});
   const phone=String(store.whatsapp||store.whatsappNumber||store.phone||'').replace(/[^0-9]/g,'');
   const wa=document.getElementById('wa');if(wa&&phone.length>=8){wa.href='https://wa.me/'+phone;wa.style.display='inline-flex'}
   const social=document.getElementById('social');if(social){social.replaceChildren();const specs=[['Instagram',store.instagram,['instagram.com']],['Facebook',store.facebook,['facebook.com','fb.com']],['TikTok',store.tiktok,['tiktok.com']]];for(const [label,value,hosts] of specs){try{const u=new URL(value);if(u.protocol!=='https:'||!hosts.some(host=>u.hostname===host||u.hostname.endsWith('.'+host)))continue;const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;social.append(a)}catch{}}}
