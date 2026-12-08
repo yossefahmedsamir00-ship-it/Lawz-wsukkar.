@@ -56,6 +56,22 @@
   if(!res.ok)throw Error(data.msg||data.message||data.error_description||data.error||'تعذر تحديث كلمة المرور ('+res.status+')');
   return data;
  }
+ async function uploadReceipt(file){
+  const c=config(); if(!c.url||!c.key) throw Error('خدمة الدفع غير متاحة');
+  const allowed={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'};
+  if(!file||!allowed[file.type]) throw Error('صيغة الإيصال لازم تكون JPG أو PNG أو WEBP أو PDF');
+  if(file.size>5*1024*1024) throw Error('حجم الإيصال أكبر من 5 ميجابايت');
+  const path='receipts/'+crypto.randomUUID()+'.'+allowed[file.type];
+  const res=await fetch(c.url+'/storage/v1/object/loza-payment-receipts/'+path,{method:'POST',headers:{apikey:c.key,'Content-Type':file.type,'x-upsert':'false'},body:file});
+  if(!res.ok) throw Error('تعذر رفع إيصال الدفع: '+(await res.text()).slice(0,220)); return path;
+ }
+ async function receiptSignedUrl(path){
+  const c=config(),s=await validSession(); if(!s?.access_token) throw Error('سجّلي دخول المالك أولاً');
+  const safePath=String(path).split('/').map(encodeURIComponent).join('/');
+  const res=await fetch(c.url+'/storage/v1/object/sign/loza-payment-receipts/'+safePath,{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:300})});
+  const data=await res.json().catch(()=>({})); if(!res.ok) throw Error(data.message||'تعذر فتح إيصال الدفع');
+  return data.signedURL?.startsWith('http')?data.signedURL:c.url+'/storage/v1'+data.signedURL;
+ }
  async function signOut(){
   const c=config(),s=session();
   try{if(c.url&&c.key&&s?.access_token)await fetch(c.url+'/auth/v1/logout',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+s.access_token}})}
@@ -86,7 +102,7 @@
  }
  const saveStoreSettings=settings=>request('store_settings','POST',{id:true,store_name:String(settings?.storeName||'Loza & Sokkar'),settings:settings||{}},'on_conflict=id','return=representation,resolution=merge-duplicates');
  window.LozaDB={
-  config,session,validSession,save,clear,signIn,signOut,updatePassword,request,upsert:one,update,remove,uploadImage,
+  config,session,validSession,save,clear,signIn,signOut,updatePassword,request,upsert:one,update,remove,uploadImage,uploadReceipt,receiptSignedUrl,
   products:()=>request('products','GET',null,'active=eq.true&select=*&order=created_at.desc'),
   adminProducts:()=>request('products','GET',null,'select=*&order=created_at.desc'),
   orders:()=>request('orders','GET',null,'select=*&order=created_at.desc'),
