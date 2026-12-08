@@ -4,7 +4,7 @@ Storefront and admin dashboard for Loza & Sokkar.
 
 ## Supabase setup
 1. Open the Supabase project with reference: `kndqyctegqypvxzdydcy`.
-2. In SQL Editor, open and run `supabase/schema-v2.sql` for a fresh setup. The live project has also received `supabase/migrations/20261208_least_privilege_public_access.sql`; apply that migration after the base schema when setting up another project.
+2. In SQL Editor, open and run `supabase/schema-v2.sql` for a fresh setup. Then apply every SQL file in `supabase/migrations/` in filename order. These migrations have already been applied to the connected live project.
 3. Create the owner's Auth account in Supabase Authentication.
 4. Set the owner's `app_metadata.role` to `owner` using a trusted admin workflow. Never expose a service-role key in this repository or browser.
 5. In the Admin dashboard, configure the Project URL and **publishable key** (or legacy anon key), then sign in.
