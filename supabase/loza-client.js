@@ -90,7 +90,7 @@
   storefrontSettings:()=>request('storefront_settings','GET',null,'id=eq.true&select=id,store_name,whatsapp,instagram,facebook,tiktok&limit=1'),
   saveStoreSettings,
   saveStorefrontSettings:settings=>request('storefront_settings','POST',{id:true,store_name:String(settings?.storeName||'Loza & Sokkar'),whatsapp:String(settings?.whatsapp||'')||null,instagram:String(settings?.instagram||'')||null,facebook:String(settings?.facebook||'')||null,tiktok:String(settings?.tiktok||'')||null,updated_at:new Date().toISOString()},'on_conflict=id','return=representation,resolution=merge-duplicates'),
-  submitOrder:payload=>request('orders','POST',payload),
-  sendMessage:payload=>request('messages','POST',payload)
+  submitOrder:payload=>request('orders','POST',payload,'','return=minimal'),
+  sendMessage:payload=>request('messages','POST',payload,'','return=minimal')
  };
 })();
