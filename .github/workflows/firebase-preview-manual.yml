@@ -1,4 +1,4 @@
-name: Deploy Loza & Sokkar Preview (manual) # refreshed for latest storefront design
+name: Deploy Loza & Sokkar Preview (manual) # full Modern Feminine Luxury package
 
 on:
   push:
