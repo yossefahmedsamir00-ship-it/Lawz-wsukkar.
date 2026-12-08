@@ -18,6 +18,7 @@ create table if not exists public.orders (
  id uuid primary key default gen_random_uuid(), idempotency_key uuid unique, customer_name text not null, phone text not null,
  city text not null, address text not null, notes text, payment_method text,
  status text not null default 'new', total numeric(10,2) not null check(total>=0),
+ payment_receipt_path text, payment_status text not null default 'pending',
  items jsonb not null default '[]'::jsonb, created_at timestamptz not null default now()
 );
 alter table public.orders add column if not exists idempotency_key uuid;
@@ -30,6 +31,9 @@ create table if not exists public.messages (
 );
 create table if not exists public.payment_methods (
  id uuid primary key default gen_random_uuid(), name text not null, details text,
+ method_type text not null default 'manual' check (method_type in ('manual','cash_on_delivery','bank_transfer','wallet','payment_link','other')),
+ account_name text, account_identifier text, payment_url text, instructions text,
+ sort_order integer not null default 0, requires_receipt boolean not null default false, icon_url text,
  enabled boolean not null default false
 );
 create table if not exists public.store_settings (
@@ -227,3 +231,69 @@ create policy "owner update Loza product images" on storage.objects for update t
  with check (bucket_id='loza-products' and (auth.jwt()->'app_metadata'->>'role')='owner');
 create policy "owner delete Loza product images" on storage.objects for delete to authenticated
  using (bucket_id='loza-products' and (auth.jwt()->'app_metadata'->>'role')='owner');
+
+-- Least-privilege Data API grants. RLS remains the row-level authorization boundary.
+revoke all privileges on table public.products, public.orders, public.messages,
+ public.payment_methods, public.store_settings, public.storefront_settings, public.expenses
+ from anon, authenticated, public;
+grant select on table public.products, public.payment_methods, public.storefront_settings to anon;
+grant insert on table public.orders, public.messages to anon;
+grant select, insert, update, delete on table public.products, public.orders, public.messages,
+ public.payment_methods, public.store_settings, public.storefront_settings, public.expenses to authenticated;
+grant usage on schema public to anon, authenticated;
+
+
+-- Restore reserved stock once when an order is cancelled before shipment.
+create or replace function private.loza_restore_stock_on_order_cancel()
+returns trigger
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+declare
+  item jsonb;
+  product_id_value uuid;
+  quantity_value integer;
+begin
+  if old.status = new.status then
+    return new;
+  end if;
+
+  if old.status = 'cancelled' then
+    raise exception 'Cancelled orders are final and cannot be reopened';
+  elsif old.status = 'delivered' then
+    raise exception 'Delivered orders are final and cannot be changed';
+  elsif old.status = 'shipped' and new.status <> 'delivered' then
+    raise exception 'Shipped orders can only move to delivered';
+  elsif old.status = 'preparing' and new.status not in ('shipped', 'cancelled') then
+    raise exception 'Preparing orders can only be shipped or cancelled';
+  elsif old.status = 'new' and new.status not in ('preparing', 'cancelled') then
+    raise exception 'New orders can only move to preparing or cancelled';
+  elsif old.status not in ('new', 'preparing', 'shipped', 'delivered', 'cancelled') then
+    raise exception 'Unsupported order status transition';
+  end if;
+
+  if new.status = 'cancelled' then
+    for item in
+      select value from jsonb_array_elements(coalesce(old.items, '[]'::jsonb))
+    loop
+      product_id_value := (item->>'product_id')::uuid;
+      quantity_value := coalesce(nullif(item->>'quantity','')::integer,
+                                 nullif(item->>'qty','')::integer, 0);
+      if quantity_value > 0 then
+        update public.products
+        set stock = stock + quantity_value, updated_at = now()
+        where id = product_id_value;
+      end if;
+    end loop;
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke all on function private.loza_restore_stock_on_order_cancel() from public, anon, authenticated;
+drop trigger if exists loza_restore_stock_on_order_cancel_trigger on public.orders;
+create trigger loza_restore_stock_on_order_cancel_trigger
+before update of status on public.orders
+for each row execute function private.loza_restore_stock_on_order_cancel();

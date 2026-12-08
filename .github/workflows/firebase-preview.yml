@@ -1,0 +1,50 @@
+name: Deploy Loza & Sokkar Preview
+
+on:
+  push:
+    branches:
+      - release/functional-baseline
+    paths:
+      - "index.html"
+      - "admin.html"
+      - "supabase/loza-client.js"
+      - "firebase.json"
+      - ".firebaserc"
+      - ".github/workflows/firebase-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: firebase-hosting-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release candidate
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Authenticate to Google Cloud without a service-account key
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/601681356964/locations/global/workloadIdentityPools/github-loza-pool/providers/github-loza-provider
+          service_account: github-firebase-deploy@loza-and-sokar.iam.gserviceaccount.com
+          create_credentials_file: true
+          export_environment_variables: true
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+
+      - name: Deploy isolated Firebase Hosting preview
+        id: deploy
+        run: |
+          firebase hosting:channel:deploy loza-functional-test --project loza-and-sokar --expires 7d --non-interactive

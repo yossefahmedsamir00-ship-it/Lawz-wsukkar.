@@ -11,8 +11,59 @@
 
 .social{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.social a{padding:8px 12px;border:1px solid var(--gold);border-radius:99px;color:var(--gold2);text-decoration:none}.wa{position:fixed;right:15px;bottom:15px;z-index:8;background:#25d366;color:#09220f;border-radius:99px;padding:12px 16px;text-decoration:none;font-weight:800;display:none}
 </style>
-<style>@keyframes lozaFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.hero,.story{animation:lozaFadeUp .6s ease both}.product{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.product:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0007}.btn,.outline,.buy,.filter{transition:transform .18s ease,filter .18s ease}.btn:hover,.outline:hover,.buy:hover,.filter:hover{transform:translateY(-2px);filter:brightness(1.1)}.modal.open .modalbox,.overlay.open .cart{animation:lozaFadeUp .25s ease}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style><body><div class="top">✧ لوزا و سكر — إكسسوارات مختارة بعناية ✧</div><header class="head"><div><div class="logo">♢ Loza & Sokkar</div><small style="color:#b5a07b">Accessories · More Than Style</small></div><nav><a href="#shop">المنتجات</a><a href="#shop">الأقسام</a><a href="#story">من نحن</a><a href="#footer">تواصل معنا</a></nav><div><button class="outline" onclick="cartOpen()">🛒 السلة <span id="count">0</span></button> </div></header>
-<main id="store"><section class="hero"><div class="art">✧ LOZA<br>& SOKKAR ✧</div><div><small style="color:var(--gold2)">LOZA & SOKKAR · ACCESSORIES</small><h1>لوزا و سكر</h1><h2 style="color:var(--gold2)">إكسسواراتك .. بطريقتك الخاصة 💛</h2><p>تصاميم عصرية .. جودة عالية .. أسعار مميزة</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">تسوق الآن 🛍</button></div></section><section style="display:grid;grid-template-columns:repeat(4,1fr);padding:20px 3%;border-bottom:1px solid #333;text-align:center;color:var(--gold2);gap:10px"><div>🎁<p>تغليف فاخر</p></div><div>🚚<p>شحن سريع</p></div><div>🛡️<p>دفع آمن ومتعدد الطرق</p></div><div>🎧<p>دعم فني</p></div></section><section class="section" id="shop"><h2>✧ أحدث المنتجات</h2><div id="filters" class="filters"></div><div id="products" class="products"></div></section><section class="story" id="story"><div><h2 style="color:var(--gold2)">حكايتنا تبدأ من التفاصيل</h2><p>مساحة لكل قطعة بتحكي ذوقك. اختيارات مميزة تضيف لمسة خاصة لكل يوم.</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView()">تسوقي الآن</button></div><div class="art">♡ ✨</div></section></main>
+<style>@keyframes lozaFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.hero,.story{animation:lozaFadeUp .6s ease both}.product{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.product:hover{transform:translateY(-5px);box-shadow:0 15px 35px #0007}.btn,.outline,.buy,.filter{transition:transform .18s ease,filter .18s ease}.btn:hover,.outline:hover,.buy:hover,.filter:hover{transform:translateY(-2px);filter:brightness(1.1)}.modal.open .modalbox,.overlay.open .cart{animation:lozaFadeUp .25s ease}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style><body><div class="top">✧ لوزا و سكر — إكسسوارات مختارة بعناية ✧</div><header class="head"><div><div class="logo">♢ Loza & Sokkar</div><small style="color:#b5a07b">Accessories · More Than Style</small></div><nav><a href="#shop">المنتجات</a><a href="#collections">الأقسام</a><a href="#story">من نحن</a><a href="#footer">تواصل معنا</a></nav><div><button class="outline" onclick="cartOpen()">🛒 السلة <span id="count">0</span></button> </div></header>
+<main id="store"><section class="hero"><div class="art">✧ LOZA<br>& SOKKAR ✧</div><div><small style="color:var(--gold2)">LOZA & SOKKAR · ACCESSORIES</small><h1>لوزا و سكر</h1><h2 style="color:var(--gold2)">تفاصيل صغيرة.. بتصنع فرحة كبيرة</h2><p>إكسسوارات، هدايا وتنسيقات مختارة بذوق</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">تسوق الآن 🛍</button></div></section><section class="store-benefits" aria-label="مميزات التسوق">
+  <div><span>✧</span><p>اختيارات متنوعة</p></div>
+  <div><span>♡</span><p>أفكار للهدايا</p></div>
+  <div><span>◈</span><p>طرق دفع متاحة</p></div>
+  <div><span>✉</span><p>تواصل مباشر</p></div>
+</section>
+<section class="section loza-collections" id="collections" aria-labelledby="collectionsTitle">
+  <div class="collection-heading">
+    <span class="collection-eyebrow">CURATED WITH LOVE · LOZA & SOKKAR</span>
+    <h2 id="collectionsTitle">تفاصيل صغيرة.. وفرحة كبيرة</h2>
+    <p>من الإكسسوارات للهدايا وتنسيقات العناية، اختيارات بتجمع بين الذوق والبهجة.</p>
+  </div>
+  <div class="collection-grid">
+    <article class="collection-card">
+      <img src="./assets/loza/necklace.jpg" alt="قلادة ذهبية متعددة الطبقات على حامل عرض بلون كريمي" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>JEWELRY</span><h3>إكسسوارات بتفاصيل راقية</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-pink.jpg" alt="تنسيق هدية وردي مع دمية صغيرة ومنتجات متنوعة" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>GIFT IDEAS</span><h3>هدايا وتنسيقات لطيفة</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-pink-beauty.jpg" alt="تنسيق وردي يضم دمية صغيرة ومستحضرات تجميل" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>BEAUTY PICKS</span><h3>اختيارات للعناية والجمال</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-red.jpg" alt="تنسيق هدية بدبدوب أحمر ومنتجات عناية" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>CUTE DETAILS</span><h3>تفاصيل مبهجة</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-cream.jpg" alt="تنسيق هدية بلون كريمي مع دمية صغيرة ومنتجات تجميل" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>THOUGHTFUL GIFTS</span><h3>هدايا مرتبة بعناية</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+    <article class="collection-card">
+      <img src="./assets/loza/gift-blue.jpg" alt="تنسيق هدية أزرق مع دمية صغيرة وعلبة وشمعة" loading="lazy" width="160" height="190">
+      <div class="collection-copy"><span>MORE TO LOVE</span><h3>اختيارات متنوعة</h3><a href="#shop">تصفحي المتجر <span aria-hidden="true">←</span></a></div>
+    </article>
+  </div>
+</section>
+<section class="section loza-howto" aria-labelledby="howtoTitle">
+  <div class="collection-heading">
+    <span class="collection-eyebrow">A SIMPLE WAY TO SHOP</span>
+    <h2 id="howtoTitle">تجربتك مع لوزا وسكر</h2>
+    <p>ثلاث خطوات بسيطة من أول الاختيار لحد إرسال طلبك.</p>
+  </div>
+  <div class="howto-grid">
+    <article><span>01</span><h3>اختاري اللي يعجبك</h3><p>تصفحي المنتجات والتفاصيل المتاحة.</p></article>
+    <article><span>02</span><h3>أضيفيه للسلة</h3><p>راجعي اختياراتك والكميات قبل إتمام الطلب.</p></article>
+    <article><span>03</span><h3>ابعتي بيانات الطلب</h3><p>اختاري طريقة الدفع المتاحة وسجلي بيانات التوصيل.</p></article>
+  </div>
+</section>
+<section class="section" id="shop"><h2>✧ أحدث المنتجات</h2><div id="filters" class="filters"></div><div id="products" class="products"></div></section><section class="story" id="story"><div><h2 style="color:var(--gold2)">حكايتنا تبدأ من التفاصيل</h2><p>مساحة لكل قطعة بتحكي ذوقك. اختيارات مميزة تضيف لمسة خاصة لكل يوم.</p><button class="btn" onclick="document.querySelector('#shop').scrollIntoView()">تسوقي الآن</button></div><div class="art">♡ ✨</div></section><section class="section" id="contact"><h2>✧ تواصلي معانا</h2><p style="color:#bbb">عندك استفسار؟ ابعتي رسالتك وفريق لوزا و سكر هيتواصل معاكي.</p><form id="contactForm" class="box"><label>الاسم</label><input name="name" required maxlength="100" autocomplete="name"><label>رقم الهاتف</label><input name="phone" required minlength="7" maxlength="30" inputmode="tel" autocomplete="tel"><label>رسالتك</label><textarea name="body" required minlength="2" maxlength="2000" rows="4"></textarea><button class="btn" id="sendMessageBtn">إرسال الرسالة</button><p id="contactStatus" role="status" style="color:#bbb"></p></form></section></main>
 
 <footer class="footer" id="footer"><div class="logo">Loza & Sokkar ♡</div><div class="social" id="social"></div><div>More Than Accessories</div></footer><a class="wa" id="wa" target="_blank" rel="noopener noreferrer">تواصلي واتساب</a>
 <div class="overlay" id="cartOverlay" onclick="cartClose(event)"><div class="cart" onclick="event.stopPropagation()"><button class="outline" onclick="cartClose()">✕</button><h2>السلة</h2><div id="cartRows"></div><h3>الإجمالي: <span id="total"></span> د.أ</h3><button class="btn" onclick="checkout()">إتمام الطلب</button></div></div><div class="modal" id="modal"><div class="modalbox"><button onclick="closeModal()" class="outline">✕</button><div id="modalContent"></div></div></div><div id="toast" class="toast" style="display:none"></div>
@@ -32,10 +83,27 @@ function details(id){let p=products.find(x=>String(x.id)===String(id));if(!p)ret
 function add(id){let p=products.find(p=>p.id===id),r=cart.find(x=>x.id===id);if(!p||p.stock<=0)return;if(r)r.qty=Math.min(p.stock,r.qty+1);else cart.push({id,qty:1});save();renderCart();msg('اتضاف للسلة')}
 function renderCart(){cart=cart.filter(x=>products.some(p=>String(p.id)===String(x.id))&&Number(x.qty)>0);document.getElementById('count').textContent=cart.reduce((n,x)=>n+Number(x.qty||0),0);document.getElementById('cartRows').innerHTML=cart.map(x=>{let p=products.find(p=>String(p.id)===String(x.id));return p?'<div class="row">'+escapeHTML(p.name)+' ×'+Number(x.qty)+' <b>'+(Number(p.price||0)*Number(x.qty||0)).toFixed(2)+' د.أ</b> <button onclick="removeItem('+jsId(p.id)+')">✕</button></div>':''}).join('')||'السلة فارغة';document.getElementById('total').textContent=cart.reduce((n,x)=>n+(Number(products.find(p=>String(p.id)===String(x.id))?.price)||0)*Number(x.qty||0),0).toFixed(2)}
 function removeItem(id){cart=cart.filter(x=>x.id!==id);save();renderCart()}function cartOpen(){renderCart();document.getElementById('cartOverlay').classList.add('open')}function cartClose(e){if(!e||e.target.id==='cartOverlay')document.getElementById('cartOverlay').classList.remove('open')}
-function checkout(){if(window.__lozaCheckoutBusy)return;if(!cart.length)return msg('السلة فارغة');let enabled=payments.filter(p=>p.enabled);if(!enabled.length)return msg('لا توجد طريقة دفع مفعلة حاليًا. تواصلي مع المتجر.');cartClose();document.getElementById('modalContent').innerHTML='<h2>بيانات الطلب</h2><form id="orderForm"><label>الاسم</label><input name="name" required><label>رقم الهاتف</label><input name="phone" required inputmode="tel" placeholder="+962 7X XXX XXXX"><label>المحافظة</label><select name="city" required><option value="">اختاري المحافظة</option>'+['عمّان','إربد','الزرقاء','البلقاء','الكرك','العقبة','جرش','عجلون','مادبا','المفرق','الطفيلة','معان'].map(x=>'<option>'+x+'</option>').join('')+'</select><label>العنوان بالتفصيل</label><textarea name="address" required placeholder="المنطقة، الشارع، رقم المبنى"></textarea><label>طريقة الدفع</label><select name="payment" required>'+enabled.map(p=>'<option value="'+escapeHTML(p.name)+'">'+escapeHTML(p.name)+'</option>').join('')+'</select><label>ملاحظات</label><textarea name="notes"></textarea><button class="btn" id="submitOrderBtn">تسجيل الطلب</button></form>';openModal();document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();if(window.__lozaCheckoutBusy)return;window.__lozaCheckoutBusy=true;let btn=document.getElementById('submitOrderBtn');if(btn){btn.disabled=true;btn.textContent='جارٍ التحقق وتسجيل الطلب...'}const reset=()=>{window.__lozaCheckoutBusy=false;if(btn){btn.disabled=false;btn.textContent='تسجيل الطلب'}};try{const data=Object.fromEntries(new FormData(e.target));for(const x of cart){const p=products.find(p=>String(p.id)===String(x.id));if(!p||p.stock<x.qty)throw Error('المخزون لا يكفي');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(p.id)))throw Error('المنتجات غير متصلة بقاعدة البيانات بعد. أوقفي الطلب واتصلي بالمتجر.')}if(!window.LozaDB)throw Error('خدمة الطلبات غير متاحة');const pendingKey=localStorage.getItem('loza_pending_order_key')||crypto.randomUUID();const city=String(data.city||'').trim(),address=String(data.address||'').trim();const payload={customer_name:data.name,phone:data.phone,city,address,notes:data.notes||'',payment_method:data.payment,status:'new',total:0,idempotency_key:pendingKey,items:cart.map(x=>({product_id:String(x.id),quantity:x.qty}))};const rows=await LozaDB.submitOrder(payload);const saved=Array.isArray(rows)?rows[0]:rows;if(!saved?.id)throw Error('لم يؤكد السيرفر تسجيل الطلب');const total=Number(saved.total||0),o={id:saved.id,date:saved.created_at||new Date().toISOString(),customer:data,items:Array.isArray(saved.items)?saved.items.map(i=>({...i,id:i.product_id,qty:i.quantity??i.qty})):cart.map(x=>({...x,name:products.find(p=>p.id===x.id)?.name||'',price:products.find(p=>p.id===x.id)?.price||0})),total,status:'جديد',cloudSynced:true};for(const x of cart){const p=products.find(p=>String(p.id)===String(x.id));if(p)p.stock=Math.max(0,p.stock-x.qty)}orders.unshift(o);cart=[];localStorage.removeItem('loza_pending_order_key');localStorage.setItem('loza_pending_order_key',crypto.randomUUID());save();closeModal();render();msg('تم تأكيد الطلب على قاعدة البيانات');if(typeof Notification!=='undefined'&&Notification.permission==='granted')new Notification('طلب جديد',{body:'قيمة الطلب '+total+' د.أ'})}catch(err){msg('لم يتم تأكيد الطلب: '+err.message);console.warn('Checkout blocked/failed',err)}finally{reset()}}}
+function checkout(){
+ if(window.__lozaCheckoutBusy)return;if(!cart.length)return msg('السلة فارغة');
+ const enabled=payments.filter(p=>p.enabled).sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));if(!enabled.length)return msg('لا توجد طريقة دفع مفعلة حاليًا. تواصلي مع المتجر.');
+ cartClose();
+ document.getElementById('modalContent').innerHTML='<h2>بيانات الطلب</h2><form id="orderForm"><label>الاسم</label><input name="name" required maxlength="100"><label>رقم الهاتف</label><input name="phone" required inputmode="tel" maxlength="30" placeholder="+962 7X XXX XXXX"><label>المحافظة</label><select name="city" required><option value="">اختاري المحافظة</option>'+['عمّان','إربد','الزرقاء','البلقاء','الكرك','العقبة','جرش','عجلون','مادبا','المفرق','الطفيلة','معان'].map(x=>'<option>'+x+'</option>').join('')+'</select><label>العنوان بالتفصيل</label><textarea name="address" required maxlength="500" placeholder="المنطقة، الشارع، رقم المبنى"></textarea><label>طريقة الدفع</label><select name="payment" id="paymentChoice" required>'+enabled.map(p=>'<option value="'+escapeHTML(p.name)+'">'+escapeHTML(p.name)+'</option>').join('')+'</select><div id="paymentInfo" class="box" aria-live="polite"></div><div id="receiptField"></div><label>ملاحظات</label><textarea name="notes" maxlength="1000"></textarea><button class="btn" id="submitOrderBtn">تسجيل الطلب</button></form>';
+ const form=document.getElementById('orderForm'),choice=document.getElementById('paymentChoice');
+ function updatePaymentInfo(){const p=enabled.find(x=>x.name===choice.value)||enabled[0],info=document.getElementById('paymentInfo'),receipt=document.getElementById('receiptField');const account=p.account_identifier?'<p><b>بيانات التحويل:</b> '+escapeHTML(p.account_identifier)+' <button type="button" id="copyPayment" class="ghost">نسخ</button></p>':'';const owner=p.account_name?'<p><b>اسم المستفيد:</b> '+escapeHTML(p.account_name)+'</p>':'';const instructions=p.instructions||p.details||'';const link=p.payment_url&&/^https:\/\//i.test(p.payment_url)?'<p><a href="'+escapeHTML(p.payment_url)+'" target="_blank" rel="noopener noreferrer">فتح رابط الدفع</a></p>':'';info.innerHTML=owner+account+(instructions?'<p>'+escapeHTML(instructions).replace(/\n/g,'<br>')+'</p>':'')+link||'<p>لا توجد تعليمات إضافية.</p>';const copy=document.getElementById('copyPayment');if(copy)copy.onclick=()=>navigator.clipboard?.writeText(p.account_identifier||'').then(()=>msg('تم نسخ البيانات'));receipt.innerHTML=p.requires_receipt?'<label>إرفاق إيصال الدفع (مطلوب)</label><input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,application/pdf" required><small>JPG أو PNG أو WEBP أو PDF — بحد أقصى 5 ميجابايت.</small>':'<label>إرفاق إيصال الدفع (اختياري)</label><input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,application/pdf"><small>يمكن إرفاق الإيصال لو متاح.</small>';}
+ choice.addEventListener('change',updatePaymentInfo);updatePaymentInfo();openModal();
+ form.onsubmit=async e=>{e.preventDefault();if(window.__lozaCheckoutBusy)return;window.__lozaCheckoutBusy=true;const btn=document.getElementById('submitOrderBtn');btn.disabled=true;btn.textContent='جارٍ التحقق وتسجيل الطلب...';try{
+  const data=Object.fromEntries(new FormData(form)),payment=enabled.find(p=>p.name===data.payment);if(!payment||!payment.enabled)throw Error('طريقة الدفع المختارة لم تعد متاحة');
+  for(const x of cart){const p=products.find(p=>String(p.id)===String(x.id));if(!p||p.stock<x.qty)throw Error('المخزون لا يكفي');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(p.id)))throw Error('المنتجات غير متصلة بقاعدة البيانات بعد.');}
+  if(!window.LozaDB)throw Error('خدمة الطلبات غير متاحة');const file=form.elements.receipt?.files?.[0]||null;if(payment.requires_receipt&&!file)throw Error('إرفاق إيصال الدفع مطلوب لهذه الطريقة');let receiptPath=null;if(file)receiptPath=await LozaDB.uploadReceipt(file);
+  const pendingKey=localStorage.getItem('loza_pending_order_key')||crypto.randomUUID();const payload={customer_name:data.name,phone:data.phone,city:String(data.city||'').trim(),address:String(data.address||'').trim(),notes:data.notes||'',payment_method:data.payment,status:'new',payment_receipt_path:receiptPath,total:0,idempotency_key:pendingKey,items:cart.map(x=>({product_id:String(x.id),quantity:x.qty}))};
+  await LozaDB.submitOrder(payload);for(const x of cart){const p=products.find(p=>String(p.id)===String(x.id));if(p)p.stock=Math.max(0,p.stock-x.qty);}cart=[];localStorage.removeItem('loza_pending_order_key');localStorage.setItem('loza_pending_order_key',crypto.randomUUID());save();closeModal();render();msg('تم تسجيل طلبك. صاحبة المتجر هتراجع الإيصال وتأكد الدفع بعد التحقق من وصول المبلغ.');
+ }catch(err){msg('لم يتم تأكيد الطلب: '+err.message);console.warn('Checkout blocked/failed',err)}finally{window.__lozaCheckoutBusy=false;btn.disabled=false;btn.textContent='تسجيل الطلب';}};
+}
 function openModal(){document.getElementById('modal').classList.add('open')}function closeModal(){document.getElementById('modal').classList.remove('open')}
 async function msg(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2400)}
-function render(){filters();renderProducts();renderCart();save()}render();
+async function loadStorefrontData(){try{if(!window.LozaDB)throw Error('Supabase client unavailable');const [remoteProducts,remotePayments,remoteSettings]=await Promise.all([LozaDB.products(),LozaDB.payments(),LozaDB.storefrontSettings()]);products=(remoteProducts||[]).map(p=>({id:p.id,name:p.name,cat:p.category||'أخرى',price:Number(p.price)||0,stock:Number(p.stock)||0,threshold:Number(p.threshold??3),emoji:p.emoji||'✨',image:p.image_url||''}));payments=(remotePayments||[]).map(p=>({id:p.id,name:p.name,details:p.details||'',method_type:p.method_type||'manual',account_name:p.account_name||'',account_identifier:p.account_identifier||'',payment_url:p.payment_url||'',instructions:p.instructions||p.details||'',sort_order:Number(p.sort_order||0),requires_receipt:!!p.requires_receipt,enabled:!!p.enabled})).sort((a,b)=>a.sort_order-b.sort_order);const settings=Array.isArray(remoteSettings)?remoteSettings[0]:remoteSettings;if(settings){const title=String(settings.store_name||'Loza & Sokkar');document.title=title+' | Loza & Sokkar';const wa=document.getElementById('wa'),digits=String(settings.whatsapp||'').replace(/\\D/g,'');if(wa&&digits){wa.href='https://wa.me/'+digits;wa.style.display='inline-flex'}else if(wa){wa.style.display='none'}const social=document.getElementById('social');if(social){const links=[['Instagram',settings.instagram,['instagram.com']],['Facebook',settings.facebook,['facebook.com','fb.com']],['TikTok',settings.tiktok,['tiktok.com']]].map(([name,value,hosts])=>{try{const u=new URL(value);return u.protocol==='https:'&&hosts.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))?{name,url:u.href}:null}catch{return null}}).filter(Boolean);social.innerHTML=links.map(x=>'<a href="'+escapeHTML(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(x.name)+'</a>').join('')}}localStorage.setItem('loza_products',JSON.stringify(products));localStorage.setItem('loza_payments',JSON.stringify(payments));render()}catch(error){console.error('Storefront data load failed',error);products=[];payments=[];render();msg('المتجر غير متصل حاليًا. حاولي مرة تانية بعد قليل.')}}
+function setupContactForm(){const form=document.getElementById('contactForm');if(!form)return;form.addEventListener('submit',async event=>{event.preventDefault();const button=document.getElementById('sendMessageBtn'),status=document.getElementById('contactStatus');if(button.disabled)return;const data=Object.fromEntries(new FormData(form));button.disabled=true;button.textContent='جارٍ الإرسال...';status.textContent='';try{await LozaDB.sendMessage({customer_name:String(data.name||'').trim(),phone:String(data.phone||'').trim(),body:String(data.body||'').trim(),status:'new'});form.reset();status.textContent='وصلتنا رسالتك بنجاح.';msg('تم إرسال رسالتك بنجاح')}catch(error){status.textContent='تعذر إرسال الرسالة: '+error.message}finally{button.disabled=false;button.textContent='إرسال الرسالة'}})}
+function render(){filters();renderProducts();renderCart();save()}render();setupContactForm();loadStorefrontData();
 </script><style>
 /* Mobile-first finishing details */
 .product-art{background-position:center;background-size:cover;position:relative}.product-art span{font-size:64px}
@@ -129,8 +197,8 @@ async function customerSendMessage(){let name=document.getElementById('chatName'
 const panel=document.getElementById('lozaChat');
 if(!panel)return;
 panel.innerHTML='<div class="chatHead"><div class="chatAvatar">👩🏻</div><div><b>لوزا ✨</b><div style="font-size:12px;color:#ddc9b4">مساعد التسوق</div></div><button class="close" onclick="lozaChatToggle()">✕</button></div><div class="chatContent"><div id="lozaChatMsgs"><div class="msg">أهلًا! أقدر أساعدك تلاقي القطعة المناسبة بسرعة. اختاري قسم أو ابحثي بالاسم.</div></div><input class="chatSearch" id="lozaAssistantSearch" placeholder="اكتبي اسم قطعة أو نوع..." oninput="lozaAssistantSearch(this.value)"><div class="chatQuick"><button onclick="lozaHelp(\'سلاسل\')">سلاسل</button><button onclick="lozaHelp(\'أساور\')">أساور</button><button onclick="lozaHelp(\'حلق\')">حلق</button><button onclick="lozaHelp(\'خواتم\')">خواتم</button><button onclick="lozaHelp(\'الأقل سعرًا\')">الأقل سعرًا</button><button onclick="lozaHelp(\'الكل\')">كل المنتجات</button><button onclick="lozaAssistantCart()">السلة</button></div></div>';
-window.lozaAssistantSearch=function(q){let box=document.getElementById('lozaChatMsgs');if(!box)return;let found=products.filter(p=>p.stock>0&&String(p.name+' '+p.cat).includes(q.trim()));if(!q.trim()){box.innerHTML='<div class="msg">اكتبي اسم منتج أو قسم.</div>';return}box.innerHTML='<div class="msg">نتائج البحث: '+q+'</div>'+(found.length?found.slice(0,4).map(p=>lozaAssistantCard(p)).join(''):'<div class="msg">مش لاقية نتيجة مطابقة، جرّبي قسم تاني.</div>');};
-window.lozaAssistantCard=function(p){return '<div class="msg productMsg"><b>'+p.name+'</b><br>'+p.price+' د.أ · المتاح '+p.stock+'<br><button onclick="details('+jsId(p.id)+')">عرض التفاصيل</button> <button onclick="add('+jsId(p.id)+')">إضافة للسلة</button></div>'};
+window.lozaAssistantSearch=function(q){let box=document.getElementById('lozaChatMsgs');if(!box)return;let found=products.filter(p=>p.stock>0&&String(p.name+' '+p.cat).includes(q.trim()));if(!q.trim()){box.innerHTML='<div class="msg">اكتبي اسم منتج أو قسم.</div>';return}box.innerHTML='<div class="msg">نتائج البحث: '+escapeHTML(q)+'</div>'+(found.length?found.slice(0,4).map(p=>lozaAssistantCard(p)).join(''):'<div class="msg">مش لاقية نتيجة مطابقة، جرّبي قسم تاني.</div>');};
+window.lozaAssistantCard=function(p){return '<div class="msg productMsg"><b>'+escapeHTML(p.name)+'</b><br>'+Number(p.price||0).toFixed(2)+' د.أ · المتاح '+Number(p.stock||0)+'<br><button onclick="details('+jsId(p.id)+')">عرض التفاصيل</button> <button onclick="add('+jsId(p.id)+')">إضافة للسلة</button></div>'};
 window.lozaAssistantCart=function(){lozaChatToggle();cartOpen()};
 const oldHelp=window.lozaHelp;
 window.lozaHelp=function(q){let list=products.filter(p=>p.stock>0);if(['سلاسل','أساور','حلق','خواتم'].includes(q))list=list.filter(p=>p.cat===q);else if(q==='الأقل سعرًا')list.sort((a,b)=>a.price-b.price);list=list.slice(0,4);let box=document.getElementById('lozaChatMsgs');box.innerHTML='<div class="msg">اختيارك: '+q+'</div>'+list.map(p=>lozaAssistantCard(p)).join('')+(list.length?'':'<div class="msg">لا توجد منتجات متاحة هنا حاليًا.</div>');};
@@ -150,4 +218,133 @@ window.lozaHelp=function(q){let list=products.filter(p=>p.stock>0);if(['سلاس
  window.render();
 })();
 </script>
+
+<style id="loza-modern-feminine-luxury">
+:root{
+ --bg:#f8f4ee;--panel:#fffdf9;--panel2:#f1e9df;--ink:#342a28;
+ --muted:#897a73;--gold:#b78a52;--gold2:#d5b17b;--line:#e8ddd1;
+ --red:#a85e68;--rose:#ead4d0;--cream:#f4ece2;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg)!important;color:var(--ink)!important;font-family:"Tajawal","Segoe UI",Tahoma,sans-serif!important}
+.top{background:#3d302e!important;color:#f7e7d4!important;border:0!important;letter-spacing:.2px;padding:10px!important}
+.head{background:#fbf8f3ed!important;border-bottom:1px solid #e9ded3!important;box-shadow:0 6px 25px #4a35200a!important;padding:15px 5%!important}
+.logo{color:#9e754a!important;letter-spacing:.4px}
+.logo span{color:#4c3b38!important}
+nav{gap:25px!important}
+nav a{color:#5d4b46!important;font-weight:600;transition:color .2s}
+nav a:hover{color:#b17e56!important}
+.btn{background:linear-gradient(120deg,#b98b5b,#e0bd8c)!important;color:#fff!important;border-radius:13px!important;padding:14px 25px!important;box-shadow:0 9px 22px #b98b5b30!important}
+.outline{background:#fffaf4!important;border:1px solid #d9c5b0!important;color:#6c5146!important;border-radius:13px!important}
+.hero{min-height:540px!important;padding:55px 6%!important;gap:35px!important;background:linear-gradient(90deg,#f8f2e9ed 0%,#f8f2e9a8 48%,#f8f2e955 100%),url('https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=1800&q=88') center/cover!important}
+.hero h1{font-size:clamp(42px,6vw,76px)!important;color:#473735!important;letter-spacing:-1.5px}
+.hero h2{color:#a77852!important;font-size:clamp(19px,2.5vw,28px)!important}
+.hero p,.story p{color:#786b64!important;font-size:16px!important;line-height:2.1!important}
+.hero>div:last-child small{color:#a77852!important;letter-spacing:2px;font-weight:800}
+.hero .art{min-height:390px!important;border-radius:26px!important;border:9px solid #fffaf3!important;box-shadow:0 22px 60px #59433122!important;background:linear-gradient(135deg,#4a332b33,#4a332b12),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1100&q=88') center/cover!important;color:#fff!important;font-size:0!important}
+.hero .art:after{content:"LOZA  &  SOKKAR";font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:3px;color:#fffaf3;text-shadow:0 3px 18px #39251e}
+#store>section[style*="grid-template-columns:repeat(4"]{background:#fffaf5!important;color:#9c785c!important;border-bottom:1px solid var(--line)!important;padding:25px 5%!important}
+#store>section[style*="grid-template-columns:repeat(4"] p{color:#68564f;font-size:13px;font-weight:700}
+.section{padding:65px 5%!important}
+.section h2,.story h2{color:#795743!important;font-size:clamp(24px,3vw,34px)!important}
+.filters{gap:10px!important;margin:24px 0 28px!important}
+.filter{background:#fffaf5!important;border:1px solid #e6d8c9!important;color:#755e53!important;border-radius:999px!important;padding:10px 18px!important}
+.filter.on{background:#a97b59!important;border-color:#a97b59!important;color:#fff!important}
+.products{gap:20px!important}
+.product{background:#fffdf9!important;border:1px solid #eee3d8!important;border-radius:20px!important;box-shadow:0 8px 28px #5c46320c!important;overflow:hidden!important}
+.product:hover{border-color:#d6b995!important;box-shadow:0 18px 35px #5c46321a!important}
+.product-art{height:260px!important;background-color:#f1e8df!important;color:#b58b67!important}
+.info{padding:17px!important}
+.info h3{color:#493a36!important;font-size:16px!important}
+.info small{color:#9a8980!important}
+.info p{color:#a57950!important;font-size:17px!important}
+.badge{background:#f4e8dc!important;color:#8d6448!important}
+.buy{background:#4c3935!important;color:#fff!important;border-radius:12px!important;padding:13px!important}
+.story{padding:65px 6%!important;background:#f0e6dc!important;gap:40px!important}
+.story .art{min-height:300px!important;border-radius:25px!important;background:linear-gradient(135deg,#4c393522,#4c393222),url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1100&q=85') center/cover!important;box-shadow:0 18px 40px #5c46321a!important;font-size:0!important}
+#contact{background:#fbf8f3!important}
+#contact .box{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:22px!important;max-width:760px;margin:24px auto!important;padding:25px!important}
+#contact input,#contact textarea{width:100%;background:#fdfaf6!important;color:#3d302e!important;border:1px solid #e6d9cd!important;border-radius:12px!important;padding:13px!important;margin:8px 0 16px!important}
+.footer{background:#3d302e!important;border:0!important;color:#f8eee4!important;padding:38px 5%!important}
+.footer .logo{color:#e2c49f!important}
+.social a{border-color:#b98b5b!important;color:#f3d6b4!important}
+.wa{box-shadow:0 8px 22px #0002}
+.modalbox,.cart{background:#fffaf5!important;color:#3d302e!important;border-color:#e5d4c3!important}
+.modalbox input,.modalbox select,.modalbox textarea{background:#fff!important;color:#3d302e!important;border-color:#e2d5c9!important}
+.row{border-color:#eadfd5!important}
+.toast{background:#4c3935!important;color:#fff!important}
+@media(max-width:800px){
+ .hero{min-height:0!important;padding:30px 5%!important;gap:22px!important;background-position:center!important}
+ .hero .art{min-height:250px!important;order:0}
+ .hero h1{font-size:46px!important}
+ .section{padding:42px 4%!important}
+ .product-art{height:190px!important}
+ .story{padding:42px 5%!important}
+ .story .art{min-height:220px!important}
+ #store>section[style*="grid-template-columns:repeat(4"]{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(max-width:450px){
+ .head{padding:12px 4%!important}
+ .logo{font-size:20px!important}
+ .hero{padding:22px 4%!important}
+ .hero .art{min-height:215px!important}
+ .products{gap:11px!important}
+ .product-art{height:160px!important}
+ .info{padding:11px!important}
+ .info h3{font-size:14px!important}
+ .info p{font-size:15px!important}
+ .buy{padding:11px!important}
+}
+</style>
+
+<style id="loza-collections-design">
+.store-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:25px 5%;background:#fffaf5;border-bottom:1px solid #eadfd5;text-align:center}
+.store-benefits>div{display:grid;justify-items:center;gap:7px;color:#75594a}
+.store-benefits>div>span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f1e5d9;color:#a77955;font-size:21px}
+.store-benefits p{margin:0;font-size:14px;font-weight:700}
+.loza-collections,.loza-howto{padding:60px 5%!important}
+.collection-heading{text-align:center;max-width:680px;margin:0 auto 28px}
+.collection-eyebrow{display:inline-block;color:#a77852;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
+.collection-heading h2{margin:6px 0 10px!important;color:#63493c!important}
+.collection-heading p{color:#8c7b70;line-height:1.9;margin:0 auto}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.collection-card{position:relative;isolation:isolate;aspect-ratio:4/5;min-height:240px;border-radius:22px;overflow:hidden;background:#e8ded3;border:1px solid #eadbca;box-shadow:0 12px 28px #543d2912;transform:translateZ(0)}
+.collection-card:after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(180deg,transparent 0%,#211713b8 100%);z-index:1;pointer-events:none}
+.collection-card img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.collection-card:hover img{transform:scale(1.055)}
+.collection-copy{position:absolute;z-index:2;inset:auto 18px 17px;color:#fff}
+.collection-copy>span{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#f1d5ad}
+.collection-copy h3{font-size:18px;margin:6px 0 10px;line-height:1.5;color:#fff}
+.collection-copy a{display:inline-flex;align-items:center;gap:8px;color:#fff8ed;text-decoration:none;font-size:13px;font-weight:700;border-bottom:1px solid #e6c79f;padding-bottom:4px}
+.loza-howto{background:#f1e8de}
+.howto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:0 auto}
+.howto-grid article{background:#fffaf5;border:1px solid #e8dbcf;border-radius:18px;padding:22px;box-shadow:0 8px 24px #5c46320a}
+.howto-grid article>span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#efe1d2;color:#9c704e;font-weight:900}
+.howto-grid h3{font-size:17px;color:#63493c;margin:14px 0 7px}
+.howto-grid p{color:#8b7a70;line-height:1.8;font-size:14px;margin:0}
+.hero .art{background:linear-gradient(145deg,#24160a22,#160e0a33),url('./assets/loza/necklace.jpg') center 42%/cover!important;border:8px solid #fffaf4!important}
+.hero .art:after{padding:10px 14px;background:#33251c66;border:1px solid #f7e5cf66;border-radius:12px;backdrop-filter:blur(4px);font-size:clamp(19px,3vw,30px)!important}
+@media(max-width:800px){
+ .head{flex-wrap:wrap!important;gap:8px!important}
+ .head nav{display:flex!important;order:3;flex:0 0 100%;width:100%;justify-content:flex-start;gap:20px!important;overflow-x:auto;white-space:nowrap;padding:7px 1px 3px;scrollbar-width:none}
+ .head nav::-webkit-scrollbar{display:none}
+ .head nav a{flex:0 0 auto;font-size:13px}
+ .store-benefits{grid-template-columns:repeat(2,minmax(0,1fr));padding:19px 4%;gap:18px 10px}
+ .loza-collections,.loza-howto{padding:42px 4%!important}
+ .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .collection-card{min-height:200px;border-radius:17px}
+ .collection-copy{inset:auto 11px 12px}
+ .collection-copy h3{font-size:15px;margin:4px 0 8px}
+ .collection-copy a{font-size:12px}
+ .howto-grid{grid-template-columns:1fr;gap:10px}
+ .howto-grid article{padding:17px}
+}
+@media(max-width:380px){
+ .collection-grid{gap:8px}
+ .collection-card{min-height:178px}
+ .collection-copy h3{font-size:13px}
+ .collection-copy>span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.collection-card img{transition:none!important}}
+</style>
 </body></html>
