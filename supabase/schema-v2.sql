@@ -36,12 +36,21 @@ create table if not exists public.store_settings (
  id boolean primary key default true check(id), store_name text not null default 'Loza & Sokkar',
  settings jsonb not null default '{}'::jsonb
 );
+create table if not exists public.expenses (
+ id uuid primary key default gen_random_uuid(),
+ title text not null check (length(trim(title)) between 2 and 150),
+ amount numeric(10,2) not null check (amount > 0),
+ expense_date date not null default current_date,
+ notes text not null default '',
+ created_at timestamptz not null default now()
+);
 
 alter table public.products enable row level security;
 alter table public.orders enable row level security;
 alter table public.messages enable row level security;
 alter table public.payment_methods enable row level security;
 alter table public.store_settings enable row level security;
+alter table public.expenses enable row level security;
 
 -- Re-runnable policies.
 drop policy if exists "public read active products" on public.products;
@@ -53,6 +62,7 @@ drop policy if exists "owner manage messages" on public.messages;
 drop policy if exists "public read enabled payments" on public.payment_methods;
 drop policy if exists "owner manage payments" on public.payment_methods;
 drop policy if exists "public read store settings" on public.store_settings;
+drop policy if exists "owner manage expenses" on public.expenses;
 create policy "public read store settings" on public.store_settings for select to anon, authenticated using (true);
 drop policy if exists "owner manage settings" on public.store_settings;
 
@@ -96,6 +106,9 @@ create policy "owner manage payments" on public.payment_methods for all to authe
 create policy "owner manage settings" on public.store_settings for all to authenticated
  using ((auth.jwt()->'app_metadata'->>'role')='owner')
  with check ((auth.jwt()->'app_metadata'->>'role')='owner');
+create policy "owner manage expenses" on public.expenses for all to authenticated
+ using ((select auth.jwt()->'app_metadata'->>'role')='owner')
+ with check ((select auth.jwt()->'app_metadata'->>'role')='owner');
 
 -- Validate stock and calculate order totals from authoritative database prices.
 -- The trigger runs only on INSERT; admin status edits use PATCH and do not decrement stock again.
@@ -156,11 +169,14 @@ grant select on public.products, public.payment_methods, public.store_settings t
 grant insert on public.orders, public.messages to anon, authenticated;
 grant select, insert, update, delete on public.products, public.orders, public.messages,
  public.payment_methods, public.store_settings to authenticated;
+revoke all on public.expenses from anon, public;
+grant select, insert, update, delete on public.expenses to authenticated;
 
 create index if not exists products_active_idx on public.products(active);
 create index if not exists products_created_at_idx on public.products(created_at desc);
 create index if not exists orders_created_at_idx on public.orders(created_at desc);
 create index if not exists messages_created_at_idx on public.messages(created_at desc);
+create index if not exists expenses_expense_date_idx on public.expenses(expense_date desc);
 
 -- Mark exactly one existing Supabase Auth user as the owner:
 -- update auth.users
