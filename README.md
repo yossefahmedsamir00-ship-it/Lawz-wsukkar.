@@ -43,7 +43,7 @@ To create it:
 After saving the secret, open the repository Actions tab, select “Deploy Loza & Sokkar to Firebase Hosting”, choose the `main` branch, and click “Run workflow”. Future pushes to Hosting files on `main` deploy automatically.
 
 ## Functional baseline and remaining owner setup
-The app uses plain HTML/CSS/JavaScript with Supabase as the shared database. The storefront reads active products and enabled payment methods; customers can submit orders and messages. The admin dashboard manages products, stock, orders, payment methods, messages, settings, and owner-only expenses.
+The app uses plain HTML/CSS/JavaScript with Supabase as the shared database. The storefront reads active products, enabled payment methods, and a public-only `storefront_settings` projection (store name and social/contact links). Private `store_settings` and `expenses` are owner-only; never place financial settings in the public projection. Customers can submit orders and messages. The admin dashboard manages products, stock, orders, payment methods, messages, settings, and owner-only expenses.
 
 Before production use:
 - Assign the `owner` App Metadata claim to the correct owner Auth user; this repository does not guess which of the existing Auth users is the store owner.
