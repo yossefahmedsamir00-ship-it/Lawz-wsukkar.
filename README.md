@@ -62,3 +62,12 @@ The browser stores the Auth session in localStorage. The client refreshes short-
 - The storefront contact form and Supabase-backed catalogue/checkout wiring are included in the functional-baseline branch. These changes are not live until merged and deployed.
 
 - The live project now also has a database trigger that restores inventory exactly once when an eligible order is cancelled. Reopening a cancelled order is blocked; a new order must be created instead.
+
+
+## Payment methods and receipt review
+- The Owner can add, edit, enable/disable, delete, and order payment methods from Admin.
+- Each method supports a type, beneficiary name, account identifier / wallet number / alias, HTTPS payment link, customer instructions, and optional receipt requirement.
+- Storefront checkout displays only enabled methods and their payment instructions. This is manual payment guidance; it is not an integrated payment gateway.
+- Customers may upload a JPG, PNG, WEBP, or PDF receipt (maximum 5 MB). Receipts are stored in a private Supabase Storage bucket; only the Owner can create a signed viewing URL.
+- Orders default to `payment_status = pending`. The Owner can mark payment confirmed only after verifying the money arrived. Uploading a receipt does not automatically confirm payment.
+- The store uses Jordanian dinar (JOD) for displayed prices and order totals.
