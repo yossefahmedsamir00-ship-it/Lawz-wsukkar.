@@ -1,4 +1,4 @@
-name: Deploy Loza & Sokkar Preview (manual)
+name: Deploy Loza & Sokkar Preview (manual) # refreshed for latest storefront design
 
 on:
   push:
