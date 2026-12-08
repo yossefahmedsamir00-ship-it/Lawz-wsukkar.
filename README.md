@@ -7,7 +7,11 @@ Storefront and admin dashboard for Loza & Sokkar.
 2. In SQL Editor, open and run `supabase/schema-v2.sql`.
 3. Create the owner's Auth account in Supabase Authentication.
 4. Set the owner's `app_metadata.role` to `owner` using a trusted admin workflow. Never expose a service-role key in this repository or browser.
-5. In the Admin dashboard, configure the Project URL and anon/publishable key, then sign in.
+5. In the Admin dashboard, configure the Project URL and **publishable key** (or legacy anon key), then sign in.
+6. In Supabase Authentication, set the designated store owner's **App Metadata** claim to `{"role":"owner"}`. Do not assign it to an arbitrary account or use `user_metadata` for authorization.
+7. In Supabase Authentication → Settings / Password Security, enable **Leaked Password Protection**.
+8. Add the real product catalogue, contact links, and approved payment methods before opening the storefront.
+9. Owner-only operating expenses are stored in `public.expenses`; confirm that the additive migration has been applied.
 
 Project URL: `https://kndqyctegqypvxzdydcy.supabase.co`
 
@@ -38,5 +42,14 @@ To create it:
 
 After saving the secret, open the repository Actions tab, select “Deploy Loza & Sokkar to Firebase Hosting”, choose the `main` branch, and click “Run workflow”. Future pushes to Hosting files on `main` deploy automatically.
 
-## Status
-Firebase deployment and Supabase schema setup must be completed and tested in their dashboards before calling this site production-ready. Local browser storage remains available when cloud configuration is absent.
+## Functional baseline and remaining owner setup
+The app uses plain HTML/CSS/JavaScript with Supabase as the shared database. The storefront reads active products and enabled payment methods; customers can submit orders and messages. The admin dashboard manages products, stock, orders, payment methods, messages, settings, and owner-only expenses.
+
+Before production use:
+- Assign the `owner` App Metadata claim to the correct owner Auth user; this repository does not guess which of the existing Auth users is the store owner.
+- Enable Leaked Password Protection in Supabase Auth settings.
+- Add actual products, product images, contact links, and approved payment methods.
+- Test a customer order and verify the server-calculated total and stock decrement before sharing the storefront.
+- Configure and verify Firebase Hosting deployment separately. Branch-only code changes are not a live deployment.
+
+The browser stores the Auth session in localStorage. The client refreshes short-lived access tokens before expiry; never put a secret/service-role key in the browser or repository.
