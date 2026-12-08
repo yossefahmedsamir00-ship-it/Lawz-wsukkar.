@@ -115,6 +115,9 @@
   saveStoreSettings,
   saveStorefrontSettings:settings=>request('storefront_settings','POST',{id:true,store_name:String(settings?.storeName||'Loza & Sokkar'),whatsapp:String(settings?.whatsapp||'')||null,instagram:String(settings?.instagram||'')||null,facebook:String(settings?.facebook||'')||null,tiktok:String(settings?.tiktok||'')||null,updated_at:new Date().toISOString()},'on_conflict=id','return=representation,resolution=merge-duplicates'),
   submitOrder:payload=>request('orders','POST',payload,'','return=minimal'),
-  sendMessage:payload=>request('messages','POST',payload,'','return=minimal')
+  sendMessage:payload=>request('messages','POST',payload,'','return=minimal'),
+  customerChat:async(action,payload)=>{const c=config();if(!c.url||!c.key)throw Error('Supabase غير متصل');const res=await fetch(c.url+'/functions/v1/loza-customer-chat',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({action,...payload})});const data=await res.json().catch(()=>({}));if(!res.ok||data?.ok===false)throw Error(data?.error||'تعذر الاتصال بالمحادثة ('+res.status+')');return data},
+  sendCustomerMessage:payload=>window.LozaDB.customerChat('send',payload),
+  customerMessages:accessCode=>window.LozaDB.customerChat('history',{access_code:accessCode})
  };
 })();
