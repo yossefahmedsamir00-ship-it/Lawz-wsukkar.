@@ -58,12 +58,17 @@
  }
  async function uploadReceipt(file){
   const c=config(); if(!c.url||!c.key) throw Error('خدمة الدفع غير متاحة');
-  const allowed={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'};
-  if(!file||!allowed[file.type]) throw Error('صيغة الإيصال لازم تكون JPG أو PNG أو WEBP أو PDF');
-  if(file.size>5*1024*1024) throw Error('حجم الإيصال أكبر من 5 ميجابايت');
-  const path='receipts/'+crypto.randomUUID()+'.'+allowed[file.type];
-  const res=await fetch(c.url+'/storage/v1/object/loza-payment-receipts/'+path,{method:'POST',headers:{apikey:c.key,'Content-Type':file.type,'x-upsert':'false'},body:file});
-  if(!res.ok) throw Error('تعذر رفع إيصال الدفع: '+(await res.text()).slice(0,220)); return path;
+  const allowed=['image/jpeg','image/png','image/webp','application/pdf'];
+  if(!file||!allowed.includes(file.type)) throw Error('صيغة الإيصال لازم تكون JPG أو PNG أو WEBP أو PDF');
+  if(file.size<=0||file.size>5*1024*1024) throw Error('حجم الإيصال لازم يكون أكبر من صفر وبحد أقصى 5 ميجابايت');
+  const res=await fetch(c.url+'/functions/v1/loza-upload-receipt',{
+   method:'POST',
+   headers:{apikey:c.key,'Content-Type':file.type},
+   body:file
+  });
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||data?.ok!==true||typeof data.path!=='string') throw Error(data?.error||'تعذر رفع إيصال الدفع. حاولي مرة تانية.');
+  return data.path;
  }
  async function receiptSignedUrl(path){
   const c=config(),s=await validSession(); if(!s?.access_token) throw Error('سجّلي دخول المالك أولاً');
